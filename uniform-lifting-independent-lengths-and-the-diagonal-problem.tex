@@ -1,0 +1,1304 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[textwidth=6in,textheight=8.7in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{propx}{Proposition}
+\renewcommand{\thepropx}{\Alph{propx}}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Av}{\operatorname*{Av}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\sg}{\mathsf g}
+\newcommand{\sll}{\mathsf l}
+\newcommand{\sbb}{\mathsf b}
+\newcommand{\sk}{\mathsf k}
+\newcommand{\sa}{\mathsf a}
+
+\begin{document}
+
+\title[Uniform lifting, independent lengths and the diagonal problem]{Uniform lifting, independent lengths and the diagonal problem}
+
+\author{Joshua Paik}
+\thanks{Joshua Paik: Independent researcher.}
+
+\author{Yitzchak Shmalo}
+\thanks{Yitzchak Shmalo: Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with
+Axia (BRAG Research Partnership).}
+
+\date{15 December 2026}
+
+\subjclass[2020]{37A46, 42B25, 20F18}
+\keywords{Pointwise ergodic theorem, polynomial sequences, nilpotent groups, maximal inequalities, variation}
+
+\begin{abstract}
+The companion paper proves almost everywhere convergence of the averages of one function along a polynomial
+sequence in a nilpotent group of measure-preserving maps, by reduction to a model lattice. We make the
+reduction uniform: for a class bound $c$ and a degree bound $D$ there is one modulus $M$ such that every such
+sequence is, on each residue class modulo $M$, a translate of a homomorphic image of one model sequence. So the
+maximal constant depends only on the exponent, $c$ and $D$. Using the companion paper, we deduce convergence for
+ordered products with independent averaging lengths, and for several functions when the orbits of all but one
+satisfy a separability condition, which holds for continuous functions on compact isometric factors. On Bernoulli
+extensions, under two conditions on the sequences, we reduce several functions to the base. We give an explicit word length for the Fourier estimate of the companion paper
+and derive from its estimates an $r$-variation bound for $r>2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let a group $\Gamma$ act on a probability space $(X,\mu)$ by invertible measure-preserving maps. For $g\in\Gamma$
+write $U_gf(x)=f(g^{-1}x)$, and for a sequence $g:\Z\to\Gamma$ write
+\[
+A^g_N=\frac1N\sum_{n=1}^N U_{g(n)} .
+\]
+We study these averages when $\Gamma$ is nilpotent and $g$ is a polynomial sequence in the sense of
+Leibman~\cite{L1}.
+
+Bergelson and Leibman asked, following Furstenberg, whether polynomial averages of nilpotent actions converge
+almost everywhere~\cite{BL}. For one function the answer is yes. Bourgain proved it for actions of
+$\Z$~\cite{B1}, Ionescu, Magyar, Mirek and Szarek for groups of step two~\cite{IMMS}, and Paik and Shmalo for
+class three~\cite{PS1} and then for every class~\cite{PS2}. We call~\cite{PS2} the companion paper.
+
+The proof in~\cite{PS2} has an analytic part and an algebraic part. The analytic part treats one model. For
+integers $c,d\ge1$ the model group $G_{c,d}$ is the lattice $\Z^b$ with the product of~\cite[(2)]{PS2}. It is built
+from the brackets of $d$ letters $e_1,\dots,e_d$ through length $c$, with the Baker--Campbell--Hausdorff law
+truncated at length $c$ and rescaled by an integer $\kappa=\kappa(c)$ chosen in~\cite[Section~2.1]{PS2}. The model
+sequence is
+\[
+P_d(n)=(ne_1)\cdot(n^2e_2)\cdots(n^de_d).
+\]
+The analytic part of~\cite{PS2} proves the following statement, which we call the \emph{model theorem}.
+It is~\cite[Theorem~1]{PS2} for the group $G_{c,d}$ and the sequence $P_d$, and it is proved
+in~\cite[Section~7]{PS2}.
+
+\begin{quote}
+For every measure-preserving action of $G_{c,d}$ on a probability space and every $1<p<\infty$, the averages
+$A^{P_d}_Nf$ converge almost everywhere for $f\in L^p$, and
+\[
+\Big\|\sup_{N\ge1}|A^{P_d}_Nf|\Big\|_p\le B_{p,c,d}\|f\|_p
+\]
+with a constant $B_{p,c,d}$ that does not depend on the action.
+\end{quote}
+
+The algebraic part~\cite[Section~8]{PS2} shows that along each residue class modulo a suitable integer, a
+polynomial sequence $g$ is a translate of a homomorphic image of $P_d$. In~\cite{PS2} this integer depends on the
+number of letters of $g$ and on its polynomials, and so the maximal constant obtained there depends on $g$.
+
+\subsection{One model and one modulus}
+
+Our first result removes this dependence. Write $\partial g(n)=g(n+1)g(n)^{-1}$.
+
+\begin{theorem}[One modulus for both polynomial descriptions]\label{thm:lift}
+Fix $c,D\ge1$. There is an integer $M=M(c,D)\ge1$ with the following property. Let $\Gamma$ be a group of
+nilpotency class at most $c$, and let $g:\Z\to\Gamma$ satisfy one of the following.
+\begin{enumerate}
+\item[(i)] $g(n)=\prod_{i=1}^h g_i^{p_i(n)}$, the product taken in the indicated order, with $h\ge1$, $g_i\in\Gamma$
+and integer-valued polynomials $p_i$ of degree at most $D$.
+\item[(ii)] $\partial^{D+1}g=1$.
+\end{enumerate}
+\begin{enumerate}
+\item[(a)] For every $a\in\Z$ there is a homomorphism $\Phi_a:G_{c,cD}\to\Gamma$ such that
+\[
+g(a+Mn)=g(a)\,\Phi_a(P_{cD}(n))\qquad(n\in\Z).
+\]
+\item[(b)] For every measure-preserving action of $\Gamma$ on a probability space and every $1<p\le\infty$, the
+averages $A^g_Nf$ converge almost everywhere for $f\in L^p$. For $1<p<\infty$,
+\[
+\Big\|\sup_{N\ge1}|A^g_Nf|\Big\|_p\le S_M^{1/p}\,B_{p,c,cD}\,\|f\|_p,\qquad S_M=\sum_{u=1}^M\frac1u .
+\]
+\end{enumerate}
+\end{theorem}
+
+In words: after passing to the $M$ residue classes, every polynomial sequence of the given class and degree is
+the model sequence seen through a homomorphism, and $M$ is the same for all of them. Part~(a) is algebraic and
+uses nothing analytic. Part~(b) follows from part~(a) and the model theorem. The bound
+in~(b) depends on $p$, $c$ and $D$ only. It does not depend on the number $h$ of letters, on the coefficients of
+the $p_i$, or on torsion in $\Gamma$. The descriptions (i) and (ii) give the same sequences when all degrees are
+allowed~\cite{L1}; we recall this in Section~\ref{sec:lift} with the degrees that each direction costs.
+
+The idea of the proof is to take all logarithms in a free model, to which every $g$ lifts, and to count
+denominators there. A term of length at most $c$ in a product of exponentials involves at most $c$ of the
+factors, so the denominators do not grow with the number of letters. The values of the lifted sequence at integer
+points lie in one fixed lattice, so interpolation bounds the denominators of its coefficients without looking at
+the polynomials $p_i$.
+
+\subsection{Independent lengths and products of functions}
+
+The next results concern two questions that~\cite{PS2} lists as open. They rest on Theorem~\ref{thm:lift}(b),
+hence on the model theorem.
+
+Theorem~\ref{thm:rect} treats ordered products $U_{g_1(n_1)}\cdots U_{g_k(n_k)}$ in which each factor has its own
+parameter and its own averaging length. The averages converge almost everywhere as all lengths tend to infinity,
+with no restriction on their ratios and no commutation between the actions. This covers only products in which each
+parameter enters one factor. Sequences in which the parameters mix, such as $g^{n_1n_2}$ or the polynomial maps
+of~\cite{L2}, are not covered.
+
+Theorem~\ref{thm:sep} treats the average of a product of several functions, each moved by its own action and its
+own sequence. For two functions and powers of one transformation, almost everywhere convergence is due to
+Bourgain~\cite{B2}. For the exponents $n$ and $p(n)$, with $p$ a polynomial of degree at least two, it is due to
+Krause, Mirek and Tao~\cite{KMT}. Walsh proved convergence in norm for several functions and a nilpotent group of
+transformations~\cite{W}. We prove almost everywhere convergence under an extra
+hypothesis: for every function but one, the arrays of values along orbits lie, for almost every starting point, in
+a fixed set that is separable for a Besicovitch-type seminorm. The hypothesis holds when those functions are
+continuous functions on compact metric factors on which the actions are isometric, and the convergence extends to
+$L^{p_j}$ functions on such factors (Proposition~\ref{prop:compact}). It fails for the
+shift on independent fair signs. For such examples Proposition~\ref{prop:bernoulli} gives a different
+statement: on a Bernoulli extension, under two conditions on the sequences, the average of several functions has
+the same limit behavior as the average of their conditional expectations on the base. This proves convergence over a point and reduces the general case
+to the base. The problem for several functions without extra hypotheses remains open.
+
+\subsection{Complements to the companion paper}
+
+Sections~\ref{sec:length}, \ref{sec:residues} and~\ref{sec:moment} add details to three steps of~\cite{PS2}.
+Proposition~\ref{prop:length} gives an explicit value of the word length $m_0$ in the Fourier
+estimate~\cite[Theorem~4]{PS2}; this is an upper bound for the quantity asked for in the third open problem
+of~\cite{PS2}, and we do not try to optimize it. Section~\ref{sec:residues} explains why the periodic factor
+in~\cite{PS2} carries the residue law of the sequence, which need not be uniform, and proves the averaging rule
+used there (Lemma~\ref{lem:avg}). Section~\ref{sec:moment} isolates the moment inequality behind~\cite[Lemma~9]{PS2}
+(Lemma~\ref{lem:color}) and checks the order of the factors in the transfer inequality~\cite[(6)]{PS2}.
+
+\subsection{A variation bound}
+
+For a sequence $z=(z_N)$ of numbers and $r\ge1$ let
+\[
+V^r(z)=\sup_{N_0<N_1<\dots<N_l}\Big(\sum_{i=1}^l|z_{N_i}-z_{N_{i-1}}|^r\Big)^{1/r}.
+\]
+A bound for $V^r$ of a sequence of averages implies convergence and measures its speed. Such bounds go back to
+L\'epingle's inequality for martingales~\cite{Le} and to Bourgain~\cite{B1}, who used it for averages along
+polynomials. Jones, Kaufman, Rosenblatt and Wierdl studied the oscillation of the classical ergodic
+averages~\cite{JKRW}. Jones, Seeger and Wright proved variational and jump inequalities for families of operators
+in harmonic analysis~\cite{JSW}, and Mirek, Stein and Trojan for discrete operators of Radon type on
+$\Z^d$~\cite{MST}. In nilpotent groups of step two, Ionescu, Magyar, Mirek and Szarek proved them
+on $L^2$~\cite{IMMS}. The second open problem of~\cite{PS2} asks for $r$-variation bounds in every class.
+Theorem~\ref{thm:var} gives them on $L^p$ for every $1<p<\infty$ and every $r>2$, for the sequences of
+Theorem~\ref{thm:lift}, with a constant depending only on $p$, $r$, $c$ and $D$. Its proof uses the kernel and
+transfer estimates of~\cite{PS2}, not only its final theorem.
+
+\subsection{What depends on the companion paper}
+
+Theorem~\ref{thm:lift}(a), Lemmas~\ref{lem:avg} and~\ref{lem:color}, and
+Proposition~\ref{prop:bernoulli} for bounded functions of finitely many coordinates do not use any analytic
+result of~\cite{PS2}. Proposition~\ref{prop:length} follows the proofs of~\cite[Lemmas~5 and~6 and Theorem~4]{PS2}
+and records their exponents; it does not use~\cite[Theorem~1]{PS2}. Theorem~\ref{thm:lift}(b), Theorems~\ref{thm:rect} and~\ref{thm:sep} and
+Proposition~\ref{prop:compact} use~\cite[Theorem~1]{PS2}. Theorem~\ref{thm:var}
+uses~\cite[Lemmas~8--11, Proposition~12]{PS2} and the inequalities~\cite[(4), (6), (7)]{PS2}. Two hypotheses are
+part of the statements and are not consequences of~\cite{PS2}: the separability condition in
+Theorem~\ref{thm:sep}, and in Proposition~\ref{prop:bernoulli} the two conditions on the sequences, together with
+maximal bounds when the functions are not bounded.
+
+\subsection{Conventions}
+
+We follow the notation of~\cite{PS2}. For a kernel $K$ on a discrete group, convolution is
+$K*f(x)=\sum_yK(xy^{-1})f(y)$, and $K^*(x)=\overline{K(x^{-1})}$ is the adjoint kernel. We write $U\ll V$ or $U\lesssim V$ when $U\le CV$ with a constant depending only on
+fixed parameters, which are named when it matters. In a truncated tensor algebra, the \emph{part of length $j$} of
+an element is its homogeneous component of degree $j$ in the letters. A \emph{word} is a sequence of the form (i)
+in Theorem~\ref{thm:lift}. Sections~\ref{sec:length}--\ref{sec:moment} and~\ref{sec:var} use the objects
+of~\cite{PS2} with their names there; each section recalls what it needs.
+
+\section{Proof of the lifting theorem}\label{sec:lift}
+
+We prove Theorem~\ref{thm:lift} in four steps. Section~\ref{sec:denominators} bounds denominators in a free
+model, uniformly in the number of letters. Section~\ref{sec:lifting} lifts $g$ to the free model with control of
+degrees. Section~\ref{sec:onemodel} constructs the homomorphisms $\Phi_a$, and Section~\ref{sec:maxconst} deduces
+part~(b).
+
+\subsection{Denominators that do not depend on the alphabet}\label{sec:denominators}
+
+Fix $c\ge1$. For $h\ge1$ consider the tensor algebra over $\Q$ on letters $f_1,\dots,f_h$, truncated beyond
+length $c$. Let $\cL_h$ be the integral span of the bracket monomials in the letters, and let $\cH_h$ be the
+group generated by $\exp f_1,\dots,\exp f_h$. We take logarithms only in this algebra. The number $h$ of letters
+will vary.
+
+We use two facts from~\cite{PS2}. The first is~\cite[Lemma~13]{PS2}: for any $g_1,\dots,g_h$ in a group $\Gamma$
+of class at most $c$, the assignment $\exp f_i\mapsto g_i$ extends to a homomorphism
+$\ev:\cH_h\to\Gamma$. The second is its proof. Let $(b_\alpha)$ be the basis of $\cL_h$ by bracket monomials
+from~\cite[Lemma~2]{PS2}, let $|\alpha|$ be the length of $b_\alpha$, and let $C_\alpha\in\cH_h$ be the group
+commutator with the same bracketing. Then
+\begin{equation}\label{eq:leading}
+\log C_\alpha=b_\alpha+\text{terms of length greater than }|\alpha| ,
+\end{equation}
+and every element of $\cH_h$ is a product $\prod_\alpha C_\alpha^{t_\alpha}$ with integers $t_\alpha$, the
+factors ordered by increasing length. The integers $t_\alpha$ are unique. Indeed, if two such products are equal, cancel their
+common factors of the shortest lengths. By~\eqref{eq:leading}, at the first length at which the exponents differ the
+two logarithms have different terms of that length. So $\cH_h$ is the free nilpotent
+group of class $c$ on $h$ generators.
+
+The new point is the following. There are integers $A_0,K_0\ge1$ depending only on $c$ such that for every $h$
+\begin{equation}\label{eq:den}
+\log\cH_h\subseteq A_0^{-1}\cL_h,\qquad \exp(K_0\cL_h)\subseteq\cH_h .
+\end{equation}
+In~\cite[Lemma~13]{PS2} the second inclusion is proved with an integer that depends on $c$ and $h$.
+In~\eqref{eq:den} the number $h$ plays no role. We prove the two inclusions in turn.
+
+\emph{First inclusion.} An element of $\cH_h$ is a finite product of factors $\exp(\pm f_i)$. Expand each factor
+as $\sum_k(\pm f_i)^k/k!$. A tensor monomial of length at most $c$ in the product takes a term of positive
+length from at most $c$ of the factors and the term $1$ from the others. Its coefficient is therefore an integer
+combination of numbers $1/(k_1!\cdots k_s!)$ with $k_1+\dots+k_s\le c$, and these have the common denominator
+$(c!)^c$. So the product is $1+Y$, where $Y$ has no constant term and $(c!)^cY$ is an integral tensor. The
+truncated logarithm $\sum_{k=1}^c(-1)^{k-1}Y^k/k$ multiplies at most $c$ copies of $Y$ and divides by at most
+$c$. Its tensor coefficients thus have a common denominator depending on $c$ only. By~\cite[Section~2.1]{PS2}
+the part of length $j$ of the logarithm is a Lie element, and the map $D$ defined there sends integral tensors of
+length $j$ into $\cL_h$ and multiplies Lie elements of length $j$ by $j$. Passing to $\cL_h$ therefore costs at
+most another factor $j\le c$ in the denominator. This gives $A_0$.
+
+\emph{A triangular map.} For rational parameters $t=(t_\alpha)$ put
+\[
+\Lambda(t)=\log\prod_\alpha\exp(t_\alpha\log C_\alpha),
+\]
+the product in order of increasing length. For integral $t$ this is $\log\prod_\alpha C_\alpha^{t_\alpha}$.
+Write $\Lambda(t)=\sum_\alpha y_\alpha b_\alpha$. By the first inclusion, $\log C_\alpha\in A_0^{-1}\cL_h$. A term
+of length at most $c$ in the product uses at most $c$ of the factors, and a monomial $t_{\beta_1}\cdots
+t_{\beta_s}$ contributes only in lengths at least $|\beta_1|+\dots+|\beta_s|$. Repeating the argument of the
+first inclusion, we find that each $y_\alpha$ is a polynomial in $t$ with zero constant term, of degree at most
+$c$, whose coefficients have a common denominator $a$ depending on $c$ only. By~\eqref{eq:leading},
+\begin{equation}\label{eq:triangular}
+y_\alpha=t_\alpha+p_\alpha\big(t_\beta:|\beta|<|\alpha|\big).
+\end{equation}
+
+\emph{Second inclusion.} Invert~\eqref{eq:triangular} by substitution, in order of increasing length:
+$t_\alpha=y_\alpha-p_\alpha(t_\beta(y))$. Suppose the $t_\beta$ with $|\beta|<j$ are polynomials in $y$ with zero
+constant term and coefficients of denominator dividing $q_{j-1}$; for $j=1$ there are none and $q_0=1$. Since $p_\alpha$ has degree
+at most $c$ and denominator dividing $a$, the $t_\alpha$ with $|\alpha|=j$ have denominator dividing
+$q_j=aq_{j-1}^c$. There are $c$ lengths, so $K_0=q_c$ depends on $c$ only. Neither the number of terms nor the number of unknowns enters this
+induction. If every $y_\alpha$ lies in $K_0\Z$, then every monomial of the inverse, having degree at least one
+and a coefficient in $K_0^{-1}\Z$, is an integer. Hence for $X\in K_0\cL_h$ there are integers $t_\alpha$ with
+$X=\Lambda(t)$, that is, $\exp X=\prod_\alpha C_\alpha^{t_\alpha}\in\cH_h$. This proves~\eqref{eq:den}.
+
+\subsection{Lifting the sequence}\label{sec:lifting}
+
+Fix $D\ge1$ and let $g$ be as in Theorem~\ref{thm:lift}. We construct $h\ge1$, a sequence
+$\widehat g:\Z\to\cH_h$ and a homomorphism $\ev:\cH_h\to\Gamma$ such that, for all $n\in\Z$ and $1\le j\le c$,
+\begin{equation}\label{eq:lift}
+\ev(\widehat g(n))=g(n),\qquad\deg_n\big[\log\widehat g(n)\big]_j\le jD .
+\end{equation}
+Here $[X]_j$ is the part of length $j$ of $X$, and the inequality means that $[\log\widehat g(n)]_j$ is a polynomial
+in $n$ of degree at most $jD$.
+
+\emph{Case (i).} Let $\ev$ send $\exp f_i$ to $g_i$ and put $\widehat g(n)=\prod_{i=1}^h\exp(p_i(n)f_i)$. In the
+expanded product the coefficient of a tensor monomial of length $j$ is a polynomial in $n$ of degree at most
+$jD$. The logarithm keeps this bound, since lengths and degrees both add in products.
+
+\emph{Case (ii).} Use $D+1$ letters $f_0,\dots,f_D$ and let $\ev$ send $\exp f_i$ to $\partial^ig(0)$. In
+$\cH_{D+1}$ put $h_i(0)=\exp f_i$, let $h_D$ be constant, and solve
+\[
+h_i(n+1)=h_{i+1}(n)\,h_i(n)\qquad(i=D-1,\dots,0)
+\]
+for all $n\in\Z$; backwards this reads $h_i(n)=h_{i+1}(n)^{-1}h_i(n+1)$. Since $\partial^Dg$ is constant and
+$\partial^ig(n+1)=\partial^{i+1}g(n)\,\partial^ig(n)$, induction gives $\ev(h_i(n))=\partial^ig(n)$ for all $i$ and
+$n$. Take $\widehat g=h_0$.
+
+Let $X_{i,j}(n)$ be the part of length $j$ of $\log h_i(n)$. We claim that $X_{i,j}$ is a polynomial of degree at
+most $j(D-i)$. This holds for $i=D$. Descend in $i$, and for each $i$ ascend in $j$. By the
+Baker--Campbell--Hausdorff formula, $X_{i,j}(n+1)-X_{i,j}(n)$ equals $X_{i+1,j}(n)$ plus brackets of parts of
+shorter length of $\log h_{i+1}(n)$ and $\log h_i(n)$, in which the lengths add up to $j$ and at least one part
+comes from $h_{i+1}$. A part of length $j'$ from $h_{i+1}$ has degree at most $j'(D-i)-j'$, so each bracket has
+degree at most $j(D-i)-1$, and so does $X_{i+1,j}$. A sequence on $\Z$ whose difference is a polynomial of
+degree at most $e$ is a polynomial of degree at most $e+1$, determined by its value at $0$. This proves the claim
+and~\eqref{eq:lift}.
+
+\begin{remark}
+Leibman~\cite{L1} uses the difference $g(n)^{-1}g(n+1)$. It corresponds to ours after inverting the sequence,
+since $\partial(g^{-1})(n)=\big(g(n)^{-1}g(n+1)\big)^{-1}$. The descriptions (i) and (ii) give the same sequences,
+with the following degrees.
+
+A sequence as in (ii) is a word with exponents of degree at most $cD$. Indeed, write
+$\widehat g(n)=\prod_\alpha C_\alpha^{t_\alpha(n)}$. The integers $t_\alpha(n)$ are obtained from the coordinates
+of $\log\widehat g(n)$ by the inverse of~\eqref{eq:triangular}. In that inverse every monomial contributing to
+length $j$ has parameters of total length at most $j$, so $t_\alpha$ is a polynomial of degree at most
+$|\alpha|D$, and $g(n)=\prod_\alpha\ev(C_\alpha)^{t_\alpha(n)}$.
+
+A word as in (i) satisfies $\partial^{cD+1}g=1$. Indeed, suppose the part of length $j$ of
+$X(n)=\log\partial^r\widehat g(n)$ has degree at most $jD-r$ for every $j$, a negative bound meaning that the part
+vanishes. Expand $\log(\exp X(n+1)\exp(-X(n)))$ around $X(n)$. Every surviving term contains a factor
+$X(n+1)-X(n)$. So a term of length $j$ with $s$ inputs has degree at most $jD-sr-1\le jD-(r+1)$. For $r=cD+1$ all
+parts vanish.
+\end{remark}
+
+\subsection{One model}\label{sec:onemodel}
+
+Let $\widehat g$ be as in~\eqref{eq:lift} and fix $a\in\Z$. For $t\in\Z$ put
+\[
+b_a(t)=\log\big(\widehat g(a)^{-1}\widehat g(a+t)\big).
+\]
+Its part of length $j$ is a polynomial in $t$ of degree at most $jD$: it is a sum of brackets of parts of
+$-\log\widehat g(a)$, which do not depend on $t$, and of parts of $\log\widehat g(a+t)$, with lengths adding up to
+$j$. Also $b_a(0)=0$. For integral $a$ and $t$ the element $\widehat g(a)^{-1}\widehat g(a+t)$ lies in $\cH_h$,
+so $b_a(t)\in A_0^{-1}\cL_h$ by~\eqref{eq:den}.
+
+A polynomial of degree at most $cD$ whose values at the integers lie in a lattice is a combination of the
+binomial polynomials $\binom tk$, $k\le cD$, with coefficients in that lattice. Hence every coefficient of $b_a$
+in powers of $t$ lies in $(A_0(cD)!)^{-1}\cL_h$. This holds for all $a$ at once, and it uses neither $h$ nor the
+polynomials $p_i$.
+
+Set $d=cD$. We factor
+\begin{equation}\label{eq:factor}
+\exp b_a(t)=\prod_{i=1}^d\exp(t^iX_{a,i}),
+\end{equation}
+choosing the $X_{a,i}$ in order: $X_{a,i}$ is the coefficient of $t^i$ in $b_a$ minus the coefficient of $t^i$ in
+the logarithm of the product of the factors already chosen. Multiplying by $\exp(t^iX_{a,i})$ adds $t^iX_{a,i}$ to
+the logarithm, plus brackets of strictly higher degree in $t$. So after step $i$ the two sides
+of~\eqref{eq:factor} agree through degree $i$. By induction $X_{a,i}$ has no part of length $j$ when $i>jD$,
+because in a product both the lengths and the powers of $t$ add. Therefore the logarithm of the product has
+degree at most $jD\le d$ in its part of length $j$, as $b_a$ does, and after $d$ steps the two sides are equal.
+Each $X_{a,i}$ is obtained from the coefficients of $b_a$ by at most $d$ steps, each a bracket polynomial of
+degree at most $c$ with denominators bounded in terms of $c$, as in the proof of~\eqref{eq:den}. So there is
+an integer $A_1=A_1(c,D)$ with $X_{a,i}\in A_1^{-1}\cL_h$ for all $a$ and $i$.
+
+Take
+\[
+M=\kappa K_0A_1 .
+\]
+Let $\psi_a$ be the homomorphism of truncated tensor algebras with $\psi_a(e_i)=M^iX_{a,i}/\kappa$. It exists
+because the images have no constant term. Each $\psi_a(e_i)$ lies in $K_0\cL_h$, and $K_0\cL_h$ is closed under
+brackets, so $\psi_a$ sends the lattice of $G_{c,d}$, which is spanned by bracket monomials in the $e_i$, into
+$K_0\cL_h$. By~\eqref{eq:den}, $X\mapsto\exp(\kappa\psi_a(X))$ maps $G_{c,d}$ into $\cH_h$. It is a homomorphism,
+because the product of $G_{c,d}$ satisfies $\exp(\kappa(X\cdot Y))=\exp(\kappa X)\exp(\kappa Y)$ by~\cite[(2)]{PS2}.
+It sends $n^ie_i$ to $\exp((Mn)^iX_{a,i})$, hence $P_d(n)$ to $\exp b_a(Mn)=\widehat g(a)^{-1}\widehat g(a+Mn)$
+by~\eqref{eq:factor}. Composing with $\ev$ gives $\Phi_a$ and proves Theorem~\ref{thm:lift}(a).
+
+\subsection{Convergence and the maximal inequality}\label{sec:maxconst}
+
+Let $\Gamma$ act on a probability space and let $f\in L^p$, $1<p<\infty$. For $1-M\le a\le0$ let
+$N_a=\lfloor(N-a)/M\rfloor$ be the number of $n\ge1$ with $a+Mn\le N$. By part~(a),
+\begin{equation}\label{eq:residue}
+A^g_Nf=\sum_{a\,:\,N_a>0}\frac{N_a}{N}\,U_{g(a)}\,A^{\Phi_a\circ P_d}_{N_a}f ,
+\end{equation}
+where $G_{c,d}$ acts through $\Phi_a$. The weights $N_a/N$ sum to one and tend to $1/M$. Each inner average
+converges almost everywhere by the model theorem, so $A^g_Nf$ converges almost everywhere.
+
+For the maximal inequality, index the residue classes by their first positive member $u=a+M\in\{1,\dots,M\}$. If
+$N_a=k+1>0$ then $N\ge kM+u$, so $N_a/N\le(k+1)/(kM+u)\le1/u$. Convexity of $t\mapsto t^p$
+in~\eqref{eq:residue} gives
+\[
+\sup_N|A^g_Nf|^p\le\sum_{u=1}^M\frac1u\Big(U_{g(u-M)}\sup_{j\ge1}\big|A^{\Phi_{u-M}\circ P_d}_jf\big|\Big)^p .
+\]
+Integrating, and using that each $U_g$ preserves the measure, we get the constant $S_M^{1/p}B_{p,c,d}$. For
+$p=\infty$ the maximal function is at most $\|f\|_\infty$, and convergence follows from the case $p=2$ because
+the space has measure one. This proves Theorem~\ref{thm:lift}(b).
+
+\section{Independent lengths and several functions}\label{sec:several}
+
+The results of this section use Theorem~\ref{thm:lift}(b), and through it the model theorem. They use nothing
+else from~\cite{PS2}.
+
+\subsection{Ordered products}
+
+\begin{theorem}[Rectangles of arbitrary eccentricity]\label{thm:rect}
+Let $k\ge1$. For $i=1,\dots,k$ let $\Gamma_i$ be a group of class at most $c_i$ acting by measure-preserving maps
+on one probability space $(X,\mu)$, and let $g_i:\Z\to\Gamma_i$ be as in Theorem~\ref{thm:lift} with degree
+bound $D_i$. For $\mathbf n=(n_1,\dots,n_k)$ and $\mathbf N=(N_1,\dots,N_k)$ put
+\[
+V_{\mathbf n}=U_{g_1(n_1)}\cdots U_{g_k(n_k)},\qquad
+\Av_{\mathbf N}V_{\mathbf n}f=\frac1{N_1\cdots N_k}\sum_{1\le n_i\le N_i}V_{\mathbf n}f ,
+\]
+where each factor uses its own action. For $1<p<\infty$ and $f\in L^p$ the averages $\Av_{\mathbf N}V_{\mathbf n}f$
+converge almost everywhere and in $L^p$ as $\min_iN_i\to\infty$, and
+\[
+\Big\|\sup_{\mathbf N}\big|\Av_{\mathbf N}V_{\mathbf n}f\big|\Big\|_p\le C_1\cdots C_k\,\|f\|_p ,
+\]
+where $C_i$ is the constant of Theorem~\ref{thm:lift}(b) for $g_i$. No commutation between the actions is assumed.
+\end{theorem}
+
+In words: each factor is averaged over its own interval, the intervals may have any shapes, and the limit exists
+as soon as all of them grow.
+
+\begin{proof}
+The average is the ordered product $A^{g_1}_{N_1}\cdots A^{g_k}_{N_k}f$ of one-parameter averages. Let
+$\mathcal M_if=\sup_NA^{g_i}_N|f|$. Since the averages are positive operators, the maximal function is at most
+$\mathcal M_1\cdots\mathcal M_k|f|$, which gives the maximal bound.
+
+We prove convergence by induction on $k$. Write $B_{\mathbf N'}f$ for the inner product of $k-1$ averages, with
+$\mathbf N'=(N_2,\dots,N_k)$, and suppose $B_{\mathbf N'}f\to F$ almost everywhere. Set
+\[
+H_m=\sup_{\min\mathbf N'\ge m}|B_{\mathbf N'}f-F| .
+\]
+This function decreases to zero almost everywhere. It is dominated by $2\mathcal M_2\cdots\mathcal M_k|f|$, so
+it tends to zero in $L^p$. When $\min\mathbf N'\ge m$, replacing $B_{\mathbf N'}f$ by $F$ inside the outer
+average changes it by at most $\mathcal M_1H_m$. The functions $\mathcal M_1H_m$ decrease and their norms tend to
+zero, so they tend to zero almost everywhere. The outer average of $F$ converges by Theorem~\ref{thm:lift}(b).
+Hence the full average converges almost everywhere, and in $L^p$ by domination.
+\end{proof}
+
+\subsection{A separability condition for several functions}
+
+For a scalar array $z=(z_{\mathbf n})$ indexed by $\mathbf n\in\{1,2,\dots\}^k$ and $r\ge1$ set
+\[
+\|z\|_{B^r}=\limsup_{\min_iN_i\to\infty}\Big(\Av_{\mathbf N}|z_{\mathbf n}|^r\Big)^{1/r}.
+\]
+This is a seminorm on the arrays for which it is finite. The next theorem includes one-parameter sequences,
+by taking $k=1$.
+
+\begin{theorem}[A separable diagonal]\label{thm:sep}
+Fix $k,l\ge1$. For $j=1,\dots,l$ let $V_{j,\mathbf n}$, $\mathbf n\in\{1,2,\dots\}^k$, be operators as in
+Theorem~\ref{thm:rect} on one probability space $(X,\mu)$, with groups, actions and sequences that may depend on
+$j$. Let $f_j\in L^{p_j}$ with $1<p_j\le\infty$ and $\sum_j1/p_j<1$, and put $1/q=\sum_j1/p_j$. Choose finite
+exponents $1<r_j<p_j$ with $\sum_j1/r_j\le1$.
+\begin{enumerate}
+\item[(a)] The maximal function satisfies
+\[
+\Big\|\sup_{\mathbf N}\Big|\Av_{\mathbf N}\prod_{j=1}^l V_{j,\mathbf n}f_j\Big|\Big\|_q\le C\prod_{j=1}^l\|f_j\|_{p_j}.
+\]
+\item[(b)] Assume that for each $j\ge2$ there are a conull set $X_j\subseteq X$ and a set $\mathcal S_j$ of
+arrays, separable for the $B^{r_j}$ seminorm, such that the array
+\[
+z_j(x)=\big((V_{j,\mathbf n}f_j)(x)\big)_{\mathbf n}
+\]
+lies in $\mathcal S_j$ for every $x\in X_j$. Then $\Av_{\mathbf N}\prod_j(V_{j,\mathbf n}f_j)(x)$ converges for
+almost every $x$ as $\min_iN_i\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+Part (a) needs no separability. In part (b) nothing is assumed about the first function. The proof of (b)
+compares the product at one point $x$ with the product at independent points, where Theorem~\ref{thm:rect}
+applies, and separability supplies independent points whose arrays are close to those of $x$.
+
+\begin{proof}
+\emph{Part (a).} Since $\sum_j1/r_j\le1$, H\"older's inequality in the rectangle gives
+\[
+\Big|\Av_{\mathbf N}\prod_jV_{j,\mathbf n}f_j\Big|\le\prod_j\Big(\Av_{\mathbf N}V_{j,\mathbf n}|f_j|^{r_j}\Big)^{1/r_j}.
+\]
+Take the supremum over $\mathbf N$ in each factor. H\"older's inequality in $X$ with the exponents $p_j$ and
+Theorem~\ref{thm:rect} with the exponent $p_j/r_j>1$ give (a); for $p_j=\infty$ use that the averages are
+contractions on $L^\infty$. In particular $\|z_j(x)\|_{B^{r_j}}<\infty$ for almost every $x$ and every $j$.
+
+\emph{Independent points.} Consider $X^l$ with the product measure and the function $f_1\otimes\dots\otimes f_l$,
+which lies in $L^p(X^l)$ with $p=\min(2,p_1,\dots,p_l)$, so that $1<p<\infty$. We have
+\[
+\prod_j(V_{j,\mathbf n}f_j)(x_j)=\Big(\prod_{i=1}^k\widetilde U_{i,n_i}\Big)(f_1\otimes\dots\otimes f_l)(x_1,\dots,x_l),
+\]
+where $\widetilde U_{i,n}$ is the product over $j$ of the $i$-th factors of the $V_{j,\mathbf n}$, with $n_i=n$.
+It is the operator of the element $(g_{1,i}(n),\dots,g_{l,i}(n))$ in the product of the corresponding groups,
+acting on $X^l$. A product of finitely many nilpotent groups is nilpotent, and by the remark in
+Section~\ref{sec:lifting} each coordinate, hence the tuple, is annihilated by a fixed number of differences. So
+Theorem~\ref{thm:rect} applies on $X^l$, and the averages converge for almost every $(x_1,\dots,x_l)$. By
+Fubini's theorem, for almost every $x_1$ the set of $(x_2,\dots,x_l)$ at which they converge has full measure. Call
+such $x_1$ \emph{good}.
+
+\emph{Balls of positive measure.} Fix $j\ge2$. We claim that for almost every $x$, every ball of positive radius
+about $z_j(x)$ in the $B^{r_j}$ seminorm has a preimage under $z_j$ of positive measure. Choose a countable subset
+of $\mathcal S_j$ that is dense for the seminorm. The balls of rational radius about its points form a
+countable family. Each has a measurable preimage, because $x\mapsto\|z_j(x)-w\|_{B^{r_j}}$ is an upper limit of
+countably many measurable functions. Discard the union of the preimages that are null. If $x\in X_j$ is not
+discarded, every ball about $z_j(x)$ contains a ball of the family that contains $z_j(x)$, and its preimage is
+not null.
+
+\emph{The diagonal.} Fix $x$ that is good as a first coordinate, satisfies the claim for every $j\ge2$, and has
+$\|z_j(x)\|_{B^{r_j}}<\infty$ for all $j$. Let $0<\epsilon<1$. The set of $(y_2,\dots,y_l)$ with
+$\|z_j(x)-z_j(y_j)\|_{B^{r_j}}<\epsilon$ for all $j\ge2$ is a product of sets of positive measure, so it meets the
+full-measure set of points at which the averages with first coordinate $x$ converge. Choose such a point. Then
+$\|z_j(y_j)\|_{B^{r_j}}\le\|z_j(x)\|_{B^{r_j}}+1$. Replace the arrays $z_j(x)$ by $z_j(y_j)$ one at a time. By
+H\"older's inequality the upper limit of the absolute difference of the two averages is at most
+\[
+\epsilon\sum_{j=2}^l\prod_{i\ne j}\big(\|z_i(x)\|_{B^{r_i}}+1\big).
+\]
+The averages at $(x,y_2,\dots,y_l)$ converge. Letting $\epsilon\to0$ we obtain the Cauchy criterion at $x$.
+\end{proof}
+
+\subsection{Testing separability with densities}
+
+The hypothesis of Theorem~\ref{thm:sep}(b) can be tested with the bounded pseudometric
+\[
+d_0(z,w)=\limsup_{\min_iN_i\to\infty}\Av_{\mathbf N}\min(1,|z_{\mathbf n}-w_{\mathbf n}|).
+\]
+It is equivalent to ask that $z_j(x)$ lie, for almost every $x$, in a fixed set that is separable for $d_0$.
+One direction follows from $d_0(z,w)\le\|z-w\|_{B^{r_j}}$. For the other, fix $j\ge2$ and a finite $s_j$ with
+$r_j<s_j<p_j$. Almost every $z_j(x)$ has finite $B^{s_j}$ seminorm, by Theorem~\ref{thm:rect} applied to
+$|f_j|^{s_j}$, or by boundedness if $p_j=\infty$. On the set where this seminorm is at most a positive integer
+$n_0$, splitting $|z_{\mathbf n}-w_{\mathbf n}|$ at a level $t\ge1$ gives
+\[
+\|z-w\|_{B^{r_j}}^{r_j}\le t^{r_j}d_0(z,w)+t^{r_j-s_j}(2n_0)^{s_j}.
+\]
+Choose $t$ large and then $d_0(z,w)$ small. So this set, which is separable for $d_0$ as a subset of a
+separable pseudometric space, is separable for $B^{r_j}$. Take the union over $n_0$.
+
+\subsection{Compact factors}
+
+\begin{propx}[Compact isometric factors]\label{prop:compact}
+In the setting of Theorem~\ref{thm:sep}, let $j\ge2$. Suppose there is a compact metric space $Y_j$ with a Borel
+probability $\nu_j$ of full support, on which the groups that enter $V_{j,\mathbf n}$ act by $\nu_j$-preserving
+isometries. Suppose also that there is a measure-preserving map $\pi_j:X\to Y_j$ that intertwines the actions. Let
+$\chi_j$ be a function on $Y_j$ and $f_j=\chi_j\circ\pi_j$.
+\begin{enumerate}
+\item[(a)] If every $\chi_j$ is continuous, there is a null set $E\subseteq X$ such that for every $x\notin E$
+and \emph{every} $(y_2,\dots,y_l)\in Y_2\times\dots\times Y_l$ the averages
+\[
+\Av_{\mathbf N}\,(V_{1,\mathbf n}f_1)(x)\prod_{j=2}^l(V_{j,\mathbf n}\chi_j)(y_j)
+\]
+converge as $\min_iN_i\to\infty$. With $y_j=\pi_j(x)$ this gives the convergence of
+$\Av_{\mathbf N}\prod_j(V_{j,\mathbf n}f_j)(x)$ for almost every $x$.
+\item[(b)] If $\chi_j\in L^{p_j}(\nu_j)$ for $j\ge2$, then $\Av_{\mathbf N}\prod_j(V_{j,\mathbf n}f_j)(x)$
+converges for almost every $x$.
+\end{enumerate}
+\end{propx}
+
+In (a) the exceptional set does not depend on the starting points in the compact factors.
+
+\begin{proof}
+(a) Each $V_{j,\mathbf n}$, $j\ge2$, composes $\chi_j$ with an isometry of $Y_j$. A continuous function on a
+compact metric space is uniformly continuous. So for every $\epsilon>0$ there is $\eta>0$ such that points
+$y_j,y_j'$ at distance less than $\eta$ have arrays that differ by less than $\epsilon$ in every entry. In
+particular the arrays form a set that is separable even for the supremum norm.
+
+Apply Theorem~\ref{thm:rect} on $X\times Y_2\times\dots\times Y_l$ with the product measure, as in the proof of
+Theorem~\ref{thm:sep}. For almost every $x$ the set of $(y_2,\dots,y_l)$ at which the averages converge has full
+measure. Since the product measure has full support, this set is dense. Let $E$ be the set of $x$ for which this
+fails or for which $\limsup\Av_{\mathbf N}|(V_{1,\mathbf n}f_1)(x)|$ is infinite; it is null by
+Theorem~\ref{thm:rect}. For $x\notin E$ and an arbitrary tuple $(y_j)$, choose a tuple $(y_j')$ in the dense set
+with all distances less than $\eta$. Replacing $y_j$ by $y_j'$ one factor at a time changes the averages, in the
+upper limit, by at most $(l-1)\epsilon\,\max_j\|\chi_j\|_\infty^{\,l-2}\limsup\Av_{\mathbf N}|(V_{1,\mathbf
+n}f_1)(x)|$. This gives the Cauchy criterion.
+
+(b) If some $p_j$ with $j\ge2$ is infinite, replace it by a finite exponent so large that the sum of the
+reciprocals stays below one; this is possible because $\nu_j$ is a probability. Approximate each $\chi_j$ in
+$L^{p_j}(\nu_j)$ by continuous functions. By Theorem~\ref{thm:sep}(a) and a telescoping bound, the $L^q$ norm of
+the upper limit of the oscillation of the averages is at most a constant times the sum of the approximation
+errors, each multiplied by the norms of the other functions. Hence the oscillation vanishes almost everywhere.
+\end{proof}
+
+\subsection{An example without separability}
+
+Theorem~\ref{thm:sep}(b) needs a way to approach the diagonal, and there is none in general. Consider the shift
+on two-sided sequences of independent fair signs, with $k=1$, and the function that reads the sign at the origin. For almost every pair
+of points the two arrays differ by $2$ on a set of indices of density $1/2$, by the strong law of large numbers,
+so their $B^r$ distance is $2^{1-1/r}$. If the arrays of a conull set of points formed a separable set, then by
+the argument on balls in the proof of Theorem~\ref{thm:sep} almost every point would have a set of positive
+measure of points at distance less than $1$. This is impossible. So the problem for several functions without
+further hypotheses is not reached by Theorem~\ref{thm:sep}. Section~\ref{sec:bernoulli} treats this example in
+another way.
+
+\section{An explicit word length for the Fourier estimate}\label{sec:length}
+
+This section is independent of the rest of the paper. It follows the proof of the height
+estimate~\cite[Theorem~4]{PS2} and records the exponents. Here $[N]=\{1,\dots,N\}$, $\E$ is a normalized average,
+$e(t)=\exp(2\pi\mathrm it)$ and $\|\cdot\|_{\mathrm T}$ is the distance to the nearest integer. We use the notation of~\cite[Section~2]{PS2}: the heights
+$H$ and $h_j$, the word $W(n)$ of $m$ factors $P(n_a)^{\pm1}$ in the model group on $d$ letters of class $c$, and
+the statement
+\[
+\big|\E_{n\in[N]^m}e(\xi\cdot W(n))\big|\ll_{m,c,d,A}H^{-A}\qquad\text{for }m\ge m_0(A,c,d).
+\]
+
+Fix a number $v\ge1$ of variables. Define integers $E_D=E_D(v)$ by $E_1=1$ and, for $D\ge2$, as follows. Set
+$\sg=4E_{D-1}$ and $\sll=\sg+2$, and start with $\sbb=0$. For $k=D,D-1,\dots,2$, in this order, replace
+\begin{equation}\label{eq:update}
+\sbb\ \longleftarrow\ \sbb+\binom{v+k-1}{k}(\sg+\sbb+2\sll).
+\end{equation}
+With the final value of $\sbb$, set $E_D=(D+2)(\sbb+1)$.
+
+\begin{propx}[Effective word length]\label{prop:length}
+Let $c,d\ge1$ and $A>0$. Let $E=E_{cd}(c)$ be the number defined by~\eqref{eq:update} with $v=c$ variables and degree $cd$, and put
+\[
+\sa=\frac1{c\,2^cE},\qquad\sk=4\big((1+d)^{c-1}-1\big)+1,\qquad\tau=\frac{\sa}{4c}.
+\]
+Then~\cite[Theorem~4]{PS2} holds with
+\[
+m_0(A,c,d)=\Big\lceil\frac2{\sa}\big(\sk+cA\,\tau^{1-c}\big)\Big\rceil .
+\]
+\end{propx}
+
+The proof has three steps: an exponent for the inverse estimate~\cite[Lemma~5]{PS2}, exponents for the
+top-length estimate~\cite[Lemma~6]{PS2}, and the choice of the length in the proof of~\cite[Theorem~4]{PS2}.
+
+\subsection{The inverse estimate}
+
+Let $U(x)=\sum_\alpha u_\alpha x^\alpha$ have degree at most $D$ in at most $v$ variables, let
+$0<\rho,\eta\le1$ and $\rho N\le M_i\le N$, and suppose the average of $e(U)$ over $\prod_i[M_i]$ has modulus at
+least $\eta$. Write $\Theta=(\eta\rho)^{-1}$. We claim that the conclusions of~\cite[Lemma~5]{PS2} hold with
+\begin{equation}\label{eq:inverse}
+1\le q\le C\Theta^{E_D},\qquad\|qu_\alpha\|_{\mathrm T}\le C\Theta^{E_D}N^{-|\alpha|}\quad(0<|\alpha|\le D),
+\end{equation}
+where $C$ depends on $D$ and $v$. Since fewer variables and lower degree are special cases, $E_D(v)$ may be used
+for any smaller number of variables and any smaller degree.
+
+For $D=1$, summation of geometric series gives $q=1$ and the bound $O(\Theta/N)$. Let $D\ge2$ and follow the proof
+of~\cite[Lemma~5]{PS2}.
+
+\emph{Differencing.} For each $i$ there are $\gg\eta^2M_i$ shifts $h$ for which the differenced phase has an
+exponential average of modulus $\gg\eta^2$ on an overlap box with sides $\gg\eta^2\rho N$. So the inductive
+hypothesis applies with $\rho'\gg\eta^2\rho$ and $\eta'\gg\eta^2$, and $(\eta'\rho')^{-1}\ll\Theta^4$. It gives, for
+each such shift, a denominator $q_i\ll\Theta^{\sg}$ for the nonconstant coefficients of the differenced phase, with
+scaled errors $O(\Theta^{\sg})$. Choosing the most frequent value of $q_i$ leaves a proportion
+$\lambda\gg\Theta^{-\sll}$ of $[N]$ with the same $q_i$.
+
+\emph{Descent in the degree.} Before degree $k$ is treated, let $Q$ be a common denominator for all coefficients
+of degree greater than $k$, such that $Q$ and all $N^{|\gamma|}\|Qu_\gamma\|_{\mathrm T}$ with $|\gamma|>k$ are
+$O(\Theta^{\sbb})$. At the start $Q=1$ and $\sbb=0$. For $|\beta|=k$ choose $i$ with $\beta_i>0$. Multiply the
+coefficient of index $\beta-e_i$ of the differenced phase by $q_iQ$ and subtract the terms that come from
+degrees greater than $k$. On the selected shifts this gives
+\[
+\|h\,\beta_iq_iQ\,u_\beta\|_{\mathrm T}\ll\Theta^{\sg+\sbb}N^{1-k}.
+\]
+Indeed the term with $u_{\beta-e_i+\ell e_i}$, $\ell\ge2$, has degree $k-1+\ell$ and carries a factor
+$h^\ell\le N^\ell$. The recurrence estimate in~\cite[Lemma~5]{PS2} gives a multiplier $u\ll\Theta^{\sll}$ with
+\[
+\|u\,\beta_iq_iQ\,u_\beta\|_{\mathrm T}\ll\Theta^{\sg+\sbb+2\sll}N^{-k}.
+\]
+So the new denominator $u\beta_iq_iQ$ and its scaled error are both $O(\Theta^{\sg+\sbb+2\sll})$. Multiply the old
+denominator by the new denominators of all $\binom{v+k-1}{k}$ coefficients of degree $k$. The old errors are
+multiplied by the new factors, and each new error by all factors but its own. The resulting exponent is covered
+by~\eqref{eq:update}.
+
+\emph{Size of $N$.} At each step the recurrence estimate needs $N\gg\Theta^{2\sll}$ and $N\gg\Theta^{\sg+\sbb+\sll}$.
+These conditions and the one needed for the differencing step hold when $N\ge C\Theta^{\sbb}$ with the final value
+of $\sbb$. If $N<C\Theta^{\sbb}$, then~\eqref{eq:inverse} holds with $q=1$ as soon as the exponent is at least $D\sbb$.
+
+\emph{Linear coefficients.} The terms of degree at least two are now rational with denominator $Q$, up to a
+polynomial error whose variation on each line is $O(\Theta^{\sbb})$. Summation by parts on the at most $Q$ residue
+classes of a line gives
+\[
+\eta\ll\frac{Q\,\Theta^{\sbb}}{\rho N\|Qu_{e_i}\|_{\mathrm T}} ,
+\]
+and if $\|Qu_{e_i}\|_{\mathrm T}=0$ there is nothing to prove. This needs the exponent $2\sbb+1$. All three
+requirements are met by $E_D=(D+2)(\sbb+1)$, which proves~\eqref{eq:inverse}.
+
+\subsection{From the inverse estimate to words}
+
+Let $2\le j\le c$ and $h=h_j$. In~\cite[Lemma~6]{PS2} the future blocks are replaced by a record. A set of $s$
+markers carries one tensor of length $s$, so the number of nonconstant scalar entries of the record is at most
+\[
+\sum_{s=1}^{j-1}\binom{j-1}{s}d^s=(1+d)^{j-1}-1 .
+\]
+Each entry takes $O_{m,c,d}(h^4)$ values: a residue modulo $D_0q$ with $q\le h$, and a point of a mesh of width
+$h^{-3}$. For a fixed record, the inverse estimate~\eqref{eq:inverse} with $\rho=1$, in $j\le c$ variables and
+degree at most $jd\le cd$, bounds the average over one block by $O(h^{-1/E})$, once the second copy of the
+last variable of the block is fixed. The square root in the block estimate, followed by the root of order $2^{j-1}$, divides
+this exponent by $2^j$. The mesh error $O(h^{-2})$ is smaller than the resulting bound for a block. There are
+$\lfloor m/j\rfloor$ blocks. Together with the number of records this gives the bound
+\[
+O_{m,c,d}\big(h_j^{\sk-\sa m}\big)
+\]
+for the average in~\cite[Lemma~6]{PS2}; the summand $1$ in $\sk$ pays for the block lost in
+$\lfloor m/j\rfloor\ge m/j-1$.
+
+For length one, a prefix sum normalized by $N$ and of modulus $\eta>0$ has length $M\ge\eta N$, and normalized
+by $M$ it still has modulus at least $\eta$. Apply~\eqref{eq:inverse} with $\rho=\eta$ to the phase with its
+twist, and multiply the resulting denominator by the denominator $q$ of the twist. This gives
+$h_1\ll q\eta^{-2E}$. So the product of the $m$ sums is $O_{m,c,d}\big(q^{m/(2E)}h_1^{-m/(2E)}\big)$, and
+$1/(2E)\ge\sa$.
+
+\subsection{The choice of the length}
+
+In the proof of~\cite[Theorem~4]{PS2} one takes $h_*=\max_jh_j$ and the largest $j$ with
+$h_j\ge h_*^{\tau^{j-1}}$. Removing the higher lengths costs a factor $h_j^{c\tau m}$, from the Fourier expansion
+of the rational part and the integration by parts in the real part. When $j=1$ the twists cost at most another
+factor $h_j^{(c-1)\tau m/(2E)}$. The total exponent added is at most $2c\tau m=\sa m/2$. So the average is
+$O(h_j^{\sk-\sa m/2})$. Since $H\le2h_*^c$ and $h_j\ge h_*^{\tau^{c-1}}$, this is $O(H^{-A})$ when
+$(\sa m/2-\sk)\tau^{c-1}\ge cA$, that is, when $m\ge m_0$. This proves Proposition~\ref{prop:length}.
+
+\section{Two roles of finite residues}\label{sec:residues}
+
+This section and the next add details to~\cite[Sections~3--7]{PS2}. We recall the objects. The model group is
+$G=G_{c,d}$ with $P=P_d$, and $G_q=G/q\Z^b$ carries its probability measure. On $G$ we have
+$\mu_N=N^{-1}\sum_{n\le N}\delta_{P(n)}$, the bump $\phi_t$ at scale $t$ and the smooth kernel
+$K_{N,R}=\mu_N*\phi_{N/R}$. For $R=2^s$ let $L=\lcm(1,\dots,R)$. Fix $0<\delta<1/2$ and $k=\lceil4/\delta\rceil$.
+The base $B$ is the product of the full prime powers in $L$ for the primes $p\le R^{\delta/4}$, and $l_p$ denotes
+the full power of any other prime $p$ in $L$.
+
+Finite quotients enter the proof in~\cite{PS2} in two ways. They carry the law of $P(n)$ modulo $q$, which is a
+feature of the sequence. They also carry projections that select characters of small denominator, which are a
+tool of the proof. The periodic factor $C_s$ of~\cite{PS2} is the convolution of the two. We explain both.
+
+\subsection{The residue law}
+
+The density of $P(n)$ modulo $q$ with respect to the probability measure of $G_q$ is
+\[
+\mu^{(q)}(a)=q^{b-1}\,\#\{n\bmod q:P(n)\equiv a\},
+\]
+and it has mean one. The alternating word has density $\nu^{(q)}=\big((\mu^{(q)})^**\mu^{(q)}\big)^{*r_0}$, the convolution power of
+order $r_0$, where $r_0$ is the integer called $r$ in~\cite[Section~3.2]{PS2}. Projection to a divisor of $q$ preserves both laws, because the integers $n$ reduce
+uniformly.
+
+These laws need not be uniform. For $P(n)=(n,n^2)$ in $\Z^2$, every alternating word modulo two lies on the
+diagonal, since $n\equiv n^2$. So the character $(-1)^{x_1+x_2}$ has mean one for that law. The limit of the
+averages must see this, and the factor $C_s$ is where it is recorded.
+
+\subsection{The projections}
+
+For a set $I$ of at most $k$ primes outside the base, let $c_I$ be the kernel on $G_L$ that acts as the identity
+on the base coordinate, as identity minus averaging on the coordinates of the primes in $I$, and as averaging on
+the coordinates of all other primes. Each averaging integrates out a whole factor of the Chinese remainder
+decomposition, so these operators are central for group convolution and diagonal in the basis of coordinate
+characters. They are mutually orthogonal projections. Put
+\[
+c_s=\sum_{|I|\le k}c_I,\qquad E_sf=f*c_s,\qquad C_s=\mu^{(L)}*c_s .
+\]
+A coordinate character of denominator at most $R$ involves at most $k$ primes outside the base, since each of
+them exceeds $R^{\delta/4}$. So $E_s$ fixes every such character. The sets of characters kept by $E_s$ increase
+with $s$: a prime of the base stays in the base, and lifting to a higher power of a prime keeps the earlier
+characters. Consequently $d_s=c_s-c_{s-1}$, lifted to $G_L$, is again a central projection, and
+\[
+\Big(\big(\mu^{(L)}*d_s\big)^**\big(\mu^{(L)}*d_s\big)\Big)^{*r_0}=\nu^{(L)}*d_s .
+\]
+The expansion of the right side in coordinate characters uses only denominators greater than $R/2$, where the
+height estimate~\cite[Theorem~4]{PS2} applies. No Fourier analysis of a general noncommutative convolution is
+needed.
+
+\subsection{The averaging rule}
+
+\begin{lemma}[Averaging rule]\label{lem:avg}
+Let $\alpha$ be a function on $G$ that factors through $G_q$, let $\beta\in\ell^1(G)$, and let $V_q\subseteq G$ be
+a full set of representatives of $G_q$. Write $\langle\alpha\rangle_q$ for the mean of $\alpha$ on $G_q$. Then
+\[
+\sum_h\big(\alpha(h)-\langle\alpha\rangle_q\big)\beta(h)=\E_{v\in V_q}\sum_h\alpha(h)\big(\beta(h)-\beta(vh)\big).
+\]
+The same holds with $\beta(hv)$ in place of $\beta(vh)$.
+\end{lemma}
+
+\begin{proof}
+Change variables in the second term: $\sum_h\alpha(h)\beta(vh)=\sum_h\alpha(v^{-1}h)\beta(h)$. For fixed $h$ the
+reduction of $v^{-1}h$ is uniform on $G_q$ as $v$ runs over $V_q$, so the average over $v$ of $\alpha(v^{-1}h)$
+is $\langle\alpha\rangle_q$. The second form uses $hv^{-1}$.
+\end{proof}
+
+This is the rule used in~\cite[Lemma~10 and Section~7]{PS2}. We spell out its two uses in~\cite[Lemma~10]{PS2}.
+
+\emph{The average in the group variable.} Let $e_\theta(g)=e(\theta\cdot g)$ be a coordinate character, let $c_I$
+have period $q_I$, and let $F_N$ be the dilated profile of~\cite[Section~3.2]{PS2}. Apply the rule in $h$ to
+\[
+\alpha_g(h)=e_\theta(gh^{-1})\,c_I(h),\qquad\beta_g(h)=F_N(gh^{-1})\,\phi_t(h),\qquad t=N/R,
+\]
+with $q=\lcm(\operatorname{den}\theta,q_I)$ and representatives of size at most $q$. The mean of $\alpha_g$ is
+$(e_\theta*c_I)(g)$. For $q\le t$ the error, summed in absolute value over $g$, is
+$O\big(\|c_I\|_\infty(q/N+q/t)\big)$. To see this, keep the average over $v$ while summing over $g$. The change
+$h\mapsto vh$ moves the argument $gh^{-1}$ of $F_N$ on the right by $v^{-1}$ and the argument of $\phi_t$ on the
+left by $v$. Use the $\ell^1$ translation bounds of~\cite[Section~3.3]{PS2} for the factor that moves and the
+bounded mass of the other. Summing the means over $I$ gives $E_se_\theta=e_\theta$ for the characters kept by $E_s$.
+
+\emph{The average in $n$.} The other use is in the variable $n$ of $\mu_N$. The mean is
+\[
+\E_{n\bmod q_I}\,c_I(P(n)^{-1}g)=\big(\mu^{(q_I)}*c_I\big)(\bar g),
+\]
+where $\bar g$ is the reduction of $g$. On a complete block of $q_I$ consecutive integers, subtract from
+$\phi_t(P(n)^{-1}g)$ its value at the first integer of the block before summing the centered factor. After
+dilation by $1/N$ the sequence $P(n)$ becomes a curve with bounded derivative on $[0,1]$, and the dilated bump,
+after the factor $N^{-Q}$ is removed, has $C^1$ norm $O(R^C)$. So the subtraction changes the bump by
+$O(R^CN^{-Q}q_I/N)$ at each of $O(N^Q)$ points. The last, incomplete block costs at most $2q_I\|c_I\|_\infty/N$
+in $\ell^1$, by the mass of the bump. The total error is $O(R^Cq_I\|c_I\|_\infty/N)$ for each $I$. This is why the
+finite factor in~\cite[Lemma~10]{PS2} is $C_s=\mu^{(L)}*c_s$ and not $c_s$.
+
+\emph{The limit for fixed $s$.} Apply the rule to the indicator of a residue class modulo $L$ and the kernel
+$K_{N,R}$, with the bounds~\cite[(4)]{PS2}. The mass of $K_{N,R}$ on each residue class tends to $L^{-b}$ as
+$N\to\infty$. So on functions invariant under the kernel of $G\to G_L$, the limit of the operators with kernel
+$K_{N,R}C_s$ is
+\[
+L^{-b}\sum_{a\in G_L}C_s(a)\,U_{\widetilde a}f ,
+\]
+where $\widetilde a$ is any representative of $a$. The weights $C_s(a)$ keep the residue law; in the example above
+they keep the restriction to the diagonal modulo two.
+
+\section{The moment estimate and the transfer inequality}\label{sec:moment}
+
+\subsection{An inequality for colored sums}
+
+In~\cite[Lemma~8]{PS2} the auxiliary random shift is chosen so that its residues are uniform on every union of
+at most $v$ of the moduli $q_I$, where $v$ is a fixed even integer. The proof of~\cite[Lemma~9]{PS2} conditions
+on the residue in the base, colors the remaining primes with $l$ colors, and keeps the sets $I$ with one prime of
+each color. A set of size $l$ is kept with probability $l!/l^l$, so by linearity it suffices to treat one
+coloring. The core of the argument is the following inequality, which we state by itself.
+
+Let $l\ge1$. For each color $j\in\{1,\dots,l\}$ let $I_j$ be a finite set of indices and, for $i\in I_j$, let
+$S_{j,i}$ be a finite set with its uniform probability. Let $U_{j,i}$ be independent random variables, with
+$U_{j,i}$ uniform on $S_{j,i}$. Let $\Omega_j$ be the disjoint union of the $S_{j,i}$ over $i\in I_j$, with the
+measure that restricts to the uniform probability on each piece, and for $A\subseteq\{1,\dots,l\}$ let
+$\Omega_A=\prod_{j\in A}\Omega_j$, a one-point space when $A$ is empty. A function $F$ on
+$\Omega_1\times\dots\times\Omega_l$ with values in a Hilbert space $\cK$ is an array: for $\mathbf i=(i_1,\dots,i_l)$
+it gives a function $F_{\mathbf i}$ of $u=(u_1,\dots,u_l)$ with $u_j\in S_{j,i_j}$. We call $F$ \emph{fully
+centered} if the mean of $F_{\mathbf i}$ in each single variable $u_j$ is zero.
+
+\begin{lemma}[Color iteration]\label{lem:color}
+For every fully centered array $F$ with values in a Hilbert space $\cK$ and every even $v\ge2$,
+\[
+\E\Big\|\sum_{\mathbf i}F_{\mathbf i}(U_{1,i_1},\dots,U_{l,i_l})\Big\|_{\cK}^v\le
+C_v^{\,l}\sum_{A\subseteq\{1,\dots,l\}}\int_{\Omega_A}\Big(\int_{\Omega_{A^c}}\|F\|_{\cK}^2\Big)^{v/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{One color.} Let $Z_i$ be independent centered random vectors in a Hilbert space. We show
+\begin{equation}\label{eq:rosenthal}
+\E\Big\|\sum_iZ_i\Big\|^v\le C_v\Big(\Big(\sum_i\E\|Z_i\|^2\Big)^{v/2}+\sum_i\E\|Z_i\|^v\Big).
+\end{equation}
+This is an inequality of Rosenthal type~\cite{R}; we include the short proof for even $v$. Expand the power
+$v/2$ of the squared norm. A term in which some index occurs once has mean zero. For a pattern with $a$ distinct
+indices of multiplicities $d_1,\dots,d_a\ge2$, bound the inner products by norms and drop the condition that the
+indices are distinct. This gives at most $\prod_{j=1}^a\sum_i\E\|Z_i\|^{d_j}$. Interpolate each factor between
+the moments $2$ and $v$, on the product of counting measure and the probability. The quantities
+$(\sum_i\E\|Z_i\|^2)^{v/2}$ and $\sum_i\E\|Z_i\|^v$ then occur with the exponents $2(a-1)/(v-2)$ and
+$(v-2a)/(v-2)$, which are nonnegative and sum to one. So the product is at most the sum of the two quantities.
+For $v=2$ use orthogonality.
+
+\emph{Induction on the number of colors.} With no colors the two sides are equal. Let $l\ge1$ and freeze the
+variables of all colors but the first. Group the sum by the first index. The groups
+$Z_{i_1}=\sum_{i_2,\dots,i_l}F_{\mathbf i}$ are independent and centered, so~\eqref{eq:rosenthal} applies. In its
+first term, the sum over $i_1$ and the mean over $u_1$ are inside the squared norm. This is the same problem for
+$l-1$ colors with values in the Hilbert space $L^2(\Omega_1;\cK)$, and the inductive hypothesis gives the terms
+with $1\notin A$. In its second term, the sum over $i_1$ and the mean over $u_1$ are outside the power $v$. Apply
+the inductive hypothesis for each fixed point of $\Omega_1$ and integrate; this gives the terms with $1\in A$.
+The array stays fully centered in the remaining variables at each step.
+\end{proof}
+
+\emph{How the lemma is used.} Let $Y$ be the residue vector of the random shift and $f$ a scalar random variable.
+The array in~\cite[Lemma~9]{PS2} is
+\[
+F_{\mathbf i}(u)=\prod_{j=1}^l(1-\E_{u_j})\,\E(f\mid Y_{\mathbf i}=u),
+\]
+and the $U_{j,i}$ are the residues of the output variable, which is uniform on $G_L$. So the output variables are
+independent, as Lemma~\ref{lem:color} requires. Each term on the right of the lemma is $O_{v,l}(\E|f|^v)$; this
+is~\cite[(5)]{PS2}, and it needs only that $Y$ be uniform on unions of two tuples. Indeed, fully centered
+functions of two different tuples are orthogonal: a coordinate that belongs to one tuple and not the other
+integrates to zero, because the law on the union is uniform. By Bessel's inequality the map $f\mapsto F$ has norm
+at most one from $L^2$ to $L^2(\Omega_A;L^2(\Omega_{A^c}))$. For bounded $f$, fix the indices and the values in $A$
+before centering in those coordinates. The projections onto the remaining tuples are still orthogonal for the
+conditional law, by the same argument for two full tuples with these common coordinates. So the norm in
+$L^2(\Omega_{A^c})$ is at most $\|f\|_\infty$, and centering in $A$ costs at most $2^{|A|}$ by the triangle
+inequality. Interpolating the linear map $f\mapsto F$ into $L^v(\Omega_A;L^2(\Omega_{A^c}))$ between these two
+bounds gives the claim. Equivalently, split $f$ at height $2^{-|A|-1}t$ and integrate the $L^2$ estimate for the
+tail at height $t$.
+
+\subsection{The order of the factors in the transfer inequality}
+
+We verify the identity behind~\cite[(6)]{PS2}, keeping track of the side on which each translation acts. Let
+$\sigma$ be the law of~\cite[Lemma~8]{PS2}, supported in $|z|\le M_\sigma$. For $z\sim\sigma$ write
+$Y_x=\overline{z^{-1}x}$ and
+\[
+U(x,a)=\E_z\,c_s(aY_x^{-1})\,f(z^{-1}x).
+\]
+Let $K$ be a kernel on $G$ and $C$ a kernel on $G_L$ with $C*c_s=C$, and let $W=(K\otimes C)*U$. Putting the
+summation variable equal to $zy$ gives exactly
+\begin{equation}\label{eq:W}
+W(x,a)=\sum_y\E_z\,K(xy^{-1}z^{-1})\,C(a\bar y^{-1})\,f(y).
+\end{equation}
+
+At $a=\bar x$ the right side is the operator with kernel $K(\cdot)C(\bar\cdot)$ applied to $f$, except for the
+factor $z^{-1}$. Removing it changes $K$ by a right translation and costs at most
+$\|C\|_\infty\,\omega(K)\,\|f\|_v$ by Young's inequality, where $\omega(K)$ is the translation modulus
+of~\cite[Section~4.1]{PS2} at radius $M_\sigma$.
+
+For the norm on the diagonal $a=\bar x$, replace $x$ by $hx$ with an independent $h\sim\sigma$; this does not
+change the $\ell^v$ norm. Then remove $h$ from the first argument of $W$ only. This is a left translation of $K$,
+and the right translation by $z^{-1}$ does not change the $\ell^1$ norm of a left difference, so the cost is the
+same. Finally
+\[
+\E_h|W(x,\overline{hx})|^v=\E_a|W(x,a)|^v .
+\]
+Indeed $C=\sum_{|I|\le k}C*c_I$, so $W(x,\cdot)$ is a sum of functions of the residues modulo the $q_I$, and every
+monomial of the even moment depends on the residue modulo a least common multiple of at most $v$ of them, where
+$\overline{hx}$ is uniform. Summing over $x$ gives~\cite[(6)]{PS2}.
+
+When a supremum or another function of a whole family of kernels stands inside the norm, the last step needs
+$\overline{hx}$ to be uniform modulo $L$ itself. This is the choice made for the late scales
+in~\cite[Proposition~12]{PS2}, and we use it again in Section~\ref{sec:var}.
+
+\section{Bernoulli extensions}\label{sec:bernoulli}
+
+The separability condition of Theorem~\ref{thm:sep} fails for independent fair signs. The next proposition
+covers such examples. It reduces an average of several functions on a Bernoulli extension to an average on the
+base, and it gives the limit when the base is a point.
+
+Let $\Lambda$ be a countable group acting by measure-preserving maps on a probability space $X$. Let $S$ be
+a probability space and $Y=S^\Lambda$ with the product measure. Let $\Lambda$ act on $Y$ by
+$(gy)_h=y_{g^{-1}h}$ and on $X\times Y$ diagonally, and write $U_gf=f\circ g^{-1}$. Let $g_1,\dots,g_l$ be
+sequences from the positive integers to $\Lambda$ such that
+\begin{enumerate}
+\item[(B1)] there is $m_*$ such that each $g_i$ takes each value at most $m_*$ times;
+\item[(B2)] for $i\ne j$ and every finite set $F\subseteq\Lambda$, $g_i(n)^{-1}g_j(n)\notin F$ for all large $n$.
+\end{enumerate}
+
+\begin{proposition}\label{prop:bernoulli}
+For a function $f_i$ on $X\times Y$ write $f_i^{\flat}(x)=\int f_i(x,y)\,dy$, the integral over $Y$.
+\begin{enumerate}
+\item[(a)] If each $f_i$ is bounded and depends on $x$ and on finitely many coordinates of $y$, then
+\begin{equation}\label{eq:C}
+\frac1N\sum_{n=1}^N\Big(\prod_{i=1}^lU_{g_i(n)}f_i(x,y)-\prod_{i=1}^lU_{g_i(n)}f_i^{\flat}(x)\Big)\to0
+\end{equation}
+for almost every $(x,y)$.
+\item[(b)] The same holds for $f_i\in L^{p_i}$ with $1<p_i<\infty$ and $\sum_i1/p_i<1$, provided that for each $i$
+the maximal operator $f\mapsto\sup_NN^{-1}\sum_{n\le N}U_{g_i(n)}|f|$ on $X\times Y$ is bounded on $L^{p_i/r_i}$ for
+some $1<r_i<p_i$ with $\sum_i1/r_i\le1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $f_i$ depend on $x$ and on the coordinates in a finite set $Q_i\subseteq\Lambda$. Then $U_{g}f_i$ depends on
+$x$ and on the coordinates in $gQ_i$. By (B2), for all large $n$ the sets $g_i(n)Q_i$, $i=1,\dots,l$, are pairwise
+disjoint. For such $n$ and fixed $x$ the factors of the first product in~\eqref{eq:C} are independent functions
+of $y$, so the summand has mean zero in $y$. Two summands with indices $n$ and $m$ are independent in $y$ unless
+$g_i(n)a=g_j(m)b$ for some $i,j$, $a\in Q_i$ and $b\in Q_j$. By (B1), for fixed $n$ this happens for at most
+$m_*(\sum_i|Q_i|)^2$ values of $m$. So the squared $L^2$ norm of the average in~\eqref{eq:C} is $O(1/N)$, the
+finitely many initial terms included. Along $N=j^2$ these bounds are summable, which gives convergence to zero
+almost everywhere along the squares. Since the summands are bounded, the averages between consecutive squares
+differ from those at the squares by $O(1/j)$.
+
+(b) Approximate each $f_i$ in $L^{p_i}$ by bounded functions of $x$ and finitely many coordinates. The map
+$f\mapsto f^{\flat}$ is a contraction in each norm. Put $1/q=\sum_i1/p_i$. Apply H\"older's inequality in $n$ with the
+exponents $r_i$, and then in space with the exponents $p_i$. The maximal function of either average
+in~\eqref{eq:C} then has $L^q$ norm at most a constant times $\prod_i\|f_i\|_{p_i}$. The bounds on the base are the
+case of functions that do not depend on $y$. Replacing the $f_i$ by their approximations one at a time, we bound
+the $L^q$ norm of the upper limit of the absolute value in~\eqref{eq:C} by a quantity that tends to zero with the
+approximation errors.
+\end{proof}
+
+For example, let $\Lambda=\Z$ and let the $g_i$ be distinct nonconstant integer polynomials whose pairwise
+differences are nonconstant. They satisfy (B1) and (B2). When $X$ is a point, \eqref{eq:C} says that the
+averages of $\prod_if_i(T^{-g_i(n)}y)$ along the shift $T$ converge almost everywhere to the product of the
+integrals, for bounded functions of finitely many coordinates. In case (b) the maximal bounds are those of
+Bourgain~\cite{B1}. Over a general base, \eqref{eq:C} gives convergence on the extension whenever the averages of
+$\prod_iU_{g_i(n)}f_i^{\flat}$ on the base converge. It does not prove that they do, for nilpotent groups or any
+others.
+
+\section{Variation of the averages}\label{sec:var}
+
+This section answers the second open problem of~\cite{PS2}. A maximal inequality would not suffice for the proof;
+we use the estimates of~\cite{PS2} for signed sums and their transfer through finite quotients.
+
+\begin{theorem}\label{thm:var}
+Let $1<p<\infty$ and $r>2$.
+\begin{enumerate}
+\item[(a)] On the model group $G=G_{c,d}$, with $\mu_N=N^{-1}\sum_{n\le N}\delta_{P_d(n)}$,
+\[
+\big\|V^r\big(\mu_N*f:N\ge1\big)\big\|_{\ell^p(G)}\le C_{p,r,c,d}\,\|f\|_{\ell^p(G)} .
+\]
+\item[(b)] Let $\Gamma$ and $g$ be as in Theorem~\ref{thm:lift}. For every measure-preserving action of $\Gamma$
+on a probability space,
+\[
+\big\|V^r\big(A^g_Nf:N\ge1\big)\big\|_{L^p}\le C_{p,r,c,D}\,\|f\|_{L^p} .
+\]
+\end{enumerate}
+\end{theorem}
+
+The proof uses~\cite[Lemmas~8--11 and Proposition~12]{PS2} and the inequalities~\cite[(4), (6), (7)]{PS2}, with the
+geometric ratio $\lambda=2$ there. Its plan is the usual one for variation~\cite{B1,JSW,MST}. The averages are
+compared with the kernels $T_s(N)$ of~\cite{PS2}. At dyadic times $N=2^j$ the variation of the smooth kernels is
+controlled by a martingale and L\'epingle's inequality. Between dyadic times it is controlled by square
+functions, which converge because one step of size $2^{-m}N$ changes an average by $O(2^{-m})$.
+
+\subsection{Notation and a dyadic inequality}
+
+Write $R=2^s$, $J_s=\lceil R^\delta\rceil$, $K_s(N)=K_{N,R}$ and $T_s(N)=K_s(N)C_s$, the product being taken
+pointwise on the lattice. As in~\cite[Section~6]{PS2}, only sufficiently large $s$ are used, depending on $p$, $r$,
+$c$, $d$ and $\delta$; in particular $2^{J_s}\ge R$, so that the scale $N/R$ of the bump is at least one for
+$N\ge2^{J_s}$. Constants in factors $(1+s)^C$ may depend on $p$, $r$ and $\delta$. The gains in powers
+of $R$ below do not depend on $\delta$. We work with finitely many indices at a time, with bounds independent of
+their number. We decrease positive exponents of $R$ when needed to absorb factors $(1+s)^C$.
+
+For numbers $z_0,\dots,z_{2^n}$ and $r\ge2$,
+\begin{equation}\label{eq:dyadic}
+V^r(z)\le2\sum_{m=0}^n\Big(\sum_{a=0}^{2^m-1}\big|z_{(a+1)2^{n-m}}-z_{a2^{n-m}}\big|^2\Big)^{1/2}.
+\end{equation}
+Indeed every interval of indices is a disjoint union of at most two dyadic intervals of each length, and disjoint
+intervals use disjoint dyadic pieces. Apply Minkowski's inequality over the lengths and $\ell^r\le\ell^2$.
+
+We also use that a signed bound gives a square function bound: if $\|\sum_j\epsilon_jT_j\|_{p\to p}\le A$ for all
+choices of signs, then $\|(\sum_j|T_jf|^2)^{1/2}\|_p\ll_pA\|f\|_p$, by averaging over independent
+signs~\cite[Section~6.1]{PS2}. A square function controls variation, since $V^r(z)\le2\|z\|_{\ell^2}$ for $r\ge2$.
+
+\subsection{The smooth kernels at dyadic times}
+
+We first prove
+\begin{equation}\label{eq:V1}
+\big\|V^r\big(K_s(2^j)*f:j\ge J_s\big)\big\|_p\lesssim(1+s)^C\|f\|_p .
+\end{equation}
+
+Let $\zeta_1,\zeta_2,\dots$ be independent random elements of $G$, where $\zeta_j$ has the law $\phi_{2^j}$, and
+let $\xi_0$ be distributed according to counting measure on $G$, independently of them. Put
+$\xi_j=\zeta_j\xi_{j-1}$. Each $\xi_j$ is distributed according to counting measure. If $\pi_j$ is the law of
+$\zeta_j\cdots\zeta_1$, then for $j\le n$
+\[
+\E\big[f(\xi_0)\mid\xi_j,\dots,\xi_n\big]=(\pi_j*f)(\xi_j).
+\]
+In $j$ this is a martingale for the decreasing filtration generated by $(\xi_j,\dots,\xi_n)$. Conditioning back
+on $\xi_0$ gives $(\pi_j^**\pi_j*f)(\xi_0)$. L\'epingle's inequality~\cite{Le}, in the
+form~\cite[Theorem~1.1]{ZK} with weight one and applied to the indices in reverse order, bounds the
+$r$-variation of the martingale in $L^p$. Since the variation is a convex function of the sequence, the bound
+passes to the conditional expectation on $\xi_0$. So
+\begin{equation}\label{eq:lepingle}
+\big\|V^r\big(\varpi_j*f:j\ge1\big)\big\|_p\ll_{p,r}\|f\|_p,\qquad\varpi_j=\pi_j^**\pi_j .
+\end{equation}
+The measure here is infinite, and L\'epingle's inequality is stated on a probability space. To apply it, restrict
+to the event that $\xi_n$ lies in a finite ball and normalize; this event belongs to every $\sigma$-algebra of the
+filtration. Then let the ball increase to $G$. This must be done before conditioning on $\xi_0$, because a
+restriction at time $n$ changes the law of the earlier variables.
+
+The kernel $\varpi_j$ has mass one, support of radius $O(2^j)$, and satisfies the two bounds
+of~\cite[(4)]{PS2} at scale $2^j$ with a constant in place of $CR^C$. For the support, dilate by $2^{-j}$. The
+Euclidean sizes of the dilated factors are bounded by a geometric series. Each coordinate of a product is a
+polynomial of bounded degree in the coordinates of the factors, with coefficients bounded independently of the
+number of factors, as in the proof of~\cite[Lemma~8]{PS2}. So the dilated products stay bounded. For the size and
+the translation bounds of $\pi_j$, condition on $z=\zeta_{j-1}\cdots\zeta_1$. Then $\pi_j(x)$ is an average of
+$\phi_{2^j}(xz^{-1})$. A change of $x$ on either side by $|h|\le2^j$ changes this by $O(2^{-jQ}|h|/2^j)$, because
+after dilation the multiplication is smooth on bounded sets. The bounds pass to $\varpi_j$ by convolution and
+inversion.
+
+Hence the kernels $K_s(2^j)-\varpi_j$, $j\ge J_s$, satisfy the hypotheses of~\cite[Lemma~11]{PS2}: mass zero,
+support of radius $O(2^j)$, bounded $\ell^1$ norm, and~\cite[(4)]{PS2}. That lemma bounds their signed sums by
+$O((1+s)^C)$ on $\ell^p$, and so their square function. With~\eqref{eq:lepingle} this
+proves~\eqref{eq:V1}.
+
+For the differences $K_s(2^j)-K_{s-1}(2^j)$ the square function argument applies directly, and at $p=2$ it gains
+$R^{-\gamma}$ by~\cite[Lemmas~10 and~11]{PS2}.
+
+\subsection{The differences at dyadic times}
+
+Put $D_s(N)=T_s(N)-T_{s-1}(N)$. We claim that for some $\eta>0$
+\begin{equation}\label{eq:V2}
+\big\|V^r\big(D_s(2^j)*f:j\ge J_s\big)\big\|_p+\big\|D_s(2^{J_s})*f\big\|_p\lesssim R^{-\eta}\|f\|_p .
+\end{equation}
+
+\emph{The range $J_s\le j\le R^2$.} By~\cite[Proposition~12, Step~2]{PS2}, signed sums of increments
+$D_s(2^{j'})-D_s(2^{j})$ over disjoint intervals $[j,j')$ in this range have norm $O((1+s)^C)$ at every even
+exponent and its dual, and $O((1+s)^CR^{-\gamma})$ at exponent two. The same holds for a single $D_s(2^j)$, for every $j\ge J_s$. Pad
+the list of indices to a power of two, which has $O(1+s)$ dyadic lengths, and apply~\eqref{eq:dyadic}. For each
+length the square function of the increments is bounded by the signed bound. So the variation over this range
+has the same bounds, with another factor $O(1+s)$.
+
+\emph{The range $j>R^2$.} Split the kernel as in~\cite[(9)]{PS2},
+\begin{equation}\label{eq:V3}
+D_s(N)=K_s(N)\,(C_s-C_{s-1})+\big(K_s(N)-K_{s-1}(N)\big)\,C_{s-1} ,
+\end{equation}
+and apply the transfer of Section~\ref{sec:moment} with a shift that is uniform modulo $L$, as
+in~\cite[Section~4.2]{PS2}. With this shift the map $f\mapsto U$ is bounded from $\ell^p(G)$ to
+$\ell^p(G;L^p(G_L))$ for every $1<p<\infty$~\cite[Section~4.2]{PS2}, and convolution by $C_s$ and by $C_{s-1}$ is
+bounded on $L^v(G_L)$ at even $v$ and at the dual exponents~\cite[Lemma~9]{PS2}. So no duality is needed for the
+variation. The transfer holds with the variation over $j$ in place of the supremum. Indeed, at
+each replacement of a translated kernel by the kernel, the variation of the error is at most twice the sum over
+$j$ of its absolute values. The last step, the identity for the mean over the shift, holds for every function of
+the residue modulo $L$, here the power $p$ of the variation. The total error is $O_A(R^{-A})$ for every $A$, by
+the estimate in~\cite[Proposition~12, Step~4]{PS2}. In the product space apply first the fixed convolution in the
+residue variable and then, in the lattice variable, \eqref{eq:V1} for the first term of~\eqref{eq:V3} and the
+square function of $K_s(2^j)-K_{s-1}(2^j)$ for the second. At exponent two the first term gains $R^{-\gamma}$ from
+$C_s-C_{s-1}$ by~\cite[Lemma~10]{PS2}, and the second gains it from the difference of the smooth kernels. At even
+exponents and their duals both terms cost $(1+s)^C$.
+
+The jump between the two ranges is bounded by the values at its two ends. Interpolating between exponent two and
+the other exponents, as in~\cite[Proposition~12]{PS2}, proves~\eqref{eq:V2}.
+
+\subsection{Changes inside a dyadic block}
+
+For $m\ge0$, $0\le a<2^m$ and $j\ge\max(m,J_s)$, let $\Delta_{jma}$ denote the difference between the values at
+$N+2^{j-m}$ and at $N=2^j+a2^{j-m}$. We claim that, uniformly in $m$, $a$ and the signs $\epsilon_j$,
+\begin{equation}\label{eq:V4}
+\Big\|\sum_j\epsilon_j\Delta_{jma}D_s\Big\|_{p\to p}\lesssim(1+s)^C2^{-m},\qquad
+\Big\|\sum_j\epsilon_j\Delta_{jma}D_s\Big\|_{2\to2}\lesssim(1+s)^CR^{-\gamma}.
+\end{equation}
+
+\emph{The first bound.} The kernels $2^m\Delta_{jma}K_s$, and the same kernels for $s-1$, satisfy the hypotheses
+of~\cite[Lemma~11]{PS2} at scale $2^j$. They have mass zero and support of radius $O(2^j)$. Their $\ell^1$ norm is
+bounded: passing from $N$ to $N+2^{j-m}$ changes the normalized sum of atoms $\mu_N$ by $O(2^{-m})$ in total
+variation, and changes the scale of the bump by a relative amount $O(2^{-m})$, which costs $O(2^{-m})$ in
+$\ell^1$. For the bounds~\cite[(4)]{PS2}, differentiate the bump in the logarithm of its scale. The normalizing
+sum at scale $t$ is comparable to $t^Q$, and its derivative in $\log t$ is $O(t^Q)$. So the normalized bump and
+its derivative in $\log t$, rescaled by $2^j$ in space and multiplied by $2^{jQ}$, have $C^1$ norm $O(R^C)$.
+Translation by a rescaled atom keeps such a bound on a fixed larger support.
+
+Now apply~\cite[(6)]{PS2} to each of the two signed sums that come from~\eqref{eq:V3}, with the same periodic
+factor throughout the sum. The lattice factor is bounded by~\cite[Lemma~11]{PS2} and the periodic factor
+by~\cite[Lemma~9]{PS2}. The error of the transfer is at most $\exp(o(R^\delta))R^C\sum_{j\ge J_s}2^{-j}$, by the
+bounds just proved; here $o(R^\delta)$ refers to $R\to\infty$. This gives the first bound at even exponents and their duals, and at all $p$ by
+interpolation. The same proof gives the first bound for $T_s$ in place of $D_s$.
+
+\emph{The second bound.} Use the increments without the factor $2^m$. In the first term of~\eqref{eq:V3} the gain
+comes from $C_s-C_{s-1}$. In the second term the increments of $K_s-K_{s-1}$ have $\ell^2$ operator norm
+$O(R^{-\gamma})$ by~\cite[Lemma~10]{PS2} at each of the two ends, that lemma being stated for every $N$ with
+$\log N\ge(\log2)R^\delta$, and the improved case
+of~\cite[Lemma~11]{PS2} applies.
+
+\emph{Short variations.} Let $q_0=\min(p,2)$. Interpolating the two bounds in~\eqref{eq:V4} gives a gain
+$R^{-\eta_1}$ at the exponent $p$, with no gain in $m$. The product of the power $1-\alpha$ of this bound and the power $\alpha$ of the first bound is
+$O(R^{-\eta_2}2^{-\alpha m})$ for any fixed $1/q_0<\alpha<1$, with $\eta_2>0$. Averaging over signs gives, for
+each $a$, a square function in $j$. Putting the $2^m$ values of $a$ together in $L^p(\ell^2_{j,a})$ costs at most
+$2^{m/q_0}$, by Minkowski's inequality when $p\ge2$ and by subadditivity when $p<2$. Since $\alpha>1/q_0$ the sum
+over $m$ converges. By~\eqref{eq:dyadic} inside each block $[2^j,2^{j+1}]$, this sum of square functions bounds
+the $\ell^r$ sum over $j$ of the variations inside the blocks. A general increment splits at the first and last
+dyadic points between its ends. Together with~\eqref{eq:V2} we get, for $D_s(N)$ extended by zero to
+$N<2^{J_s}$,
+\begin{equation}\label{eq:Dfull}
+\big\|V^r\big(D_s(N)*f:N\ge1\big)\big\|_p\lesssim R^{-\eta}\|f\|_p
+\end{equation}
+with some $\eta>0$; the jump at $N=2^{J_s}$ is the second term of~\eqref{eq:V2}.
+
+For one fixed, sufficiently large $s_0$ the same arguments give
+\begin{equation}\label{eq:Tfixed}
+\big\|V^r\big(T_{s_0}(N)*f:N\ge2^{J_{s_0}}\big)\big\|_p\le C(s_0)\|f\|_p .
+\end{equation}
+Inside the blocks use the first bound of~\eqref{eq:V4} for $T_{s_0}$; the sum over $m$ of $2^{m/q_0-m}$ converges.
+At dyadic times use the transfer with a shift uniform modulo $L$ and~\eqref{eq:V1} for $j>R^2$, and the
+finitely many remaining indices one by one.
+
+\subsection{The approximation error}
+
+For each $j$ let $s(j)$ be the greatest $s$ with $J_s\le j$; then $R=2^{s(j)}$ is comparable to $j^{1/\delta}$.
+On the block $2^j\le N<2^{j+1}$ put $\cE_N=\mu_N-T_s(N)$ with $s=s(j)$, and use the same $s$ at the right end
+$N=2^{j+1}$ for the moment. By~\cite[(7)]{PS2},
+\[
+\|\cE_N\|_{p\to p}\lesssim R^{-\epsilon_p}
+\]
+uniformly on the block, with $\epsilon_p$ independent of $\delta$. In~\cite{PS2} this is stated along a geometric
+sequence. Its proof, Step~1 of the proof of~\cite[Proposition~12]{PS2}, treats one scale at a time and
+uses~\cite[Lemma~10]{PS2}, which is stated for every $N$ with $\log N\ge(\log2)R^\delta$; so the bound holds for
+every integer $N\ge2^{J_s}$. Also $\|\Delta_{jma}\cE\|_{p\to p}\lesssim(1+s)^C2^{-m}$: for $\mu_N$ this is the bound
+for the total variation, and for $T_s$ it is the first bound of~\eqref{eq:V4} for a single $j$. The product of the powers
+$1-\alpha$ and $\alpha$ of these two bounds is $O(R^{-\eta_3}2^{-\alpha m})$ for each increment, with the same $\alpha$
+and some $\eta_3>0$ independent of $\delta$. By~\eqref{eq:dyadic} on the block, with the cost $2^{m/q_0}$ for the $2^m$ increments of
+level $m$, the variation of $\cE_Nf$ over the block and its first value have $L^p$ norm $O(R^{-\eta_3}\|f\|_p)$.
+Extending the sequence by zero outside the half-open block multiplies this by a constant. Now choose
+$\delta<\eta_3$. Since $R$ is comparable to $j^{1/\delta}$, the bounds for the blocks are summable over $j$.
+
+\subsection{Proof of Theorem~\ref{thm:var}}
+
+(a) For $N$ in the block of $j\ge J_{s_0}$ we have
+\[
+\mu_N=\cE_N+T_{s_0}(N)+\sum_{s>s_0}D_s(N),
+\]
+because $D_s(N)$ was extended by zero to $N<2^{J_s}$, and $s\le s(j)$ exactly when $N\ge2^{J_s}$. The three terms
+are bounded by the last subsection, by~\eqref{eq:Tfixed} and by~\eqref{eq:Dfull}, which is summable over $s$. The
+finitely many $N<2^{J_{s_0}}$ cost a constant.
+
+(b) The bound (a) passes to every measure-preserving action of $G$ by the argument for finitely many kernels
+in~\cite[Section~7]{PS2}, which goes back to Calder\'on~\cite{C}: apply the variation to a finite list of times
+before integrating, then let the list increase. For $g$ as in Theorem~\ref{thm:lift} use the
+decomposition~\eqref{eq:residue}. Each length $N_a$ is nondecreasing in $N$, so the variation of
+$N\mapsto A^{\Phi_a\circ P_d}_{N_a}f$ is at most that of the model averages, with the average of length zero set
+to zero. The value zero at length zero adds at most the modulus of the average of length one, whose norm is
+$\|f\|_p$. Each weight $N_a/N$ differs from $1/M$ by at most $1/N$, so its $r$-variation is at most
+$2(\sum_{N\ge1}N^{-r})^{1/r}$. The variation of a product of two sequences is at most the supremum of each times
+the variation of the other, and a supremum is at most the first value plus the variation. Since $M$ depends only
+on $c$ and $D$, this proves (b).
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Several functions without separability.} Let nilpotent groups act on one probability space and let
+$g_1,\dots,g_l$ be polynomial sequences. Does $N^{-1}\sum_{n\le N}\prod_jU_{g_j(n)}f_j$ converge almost everywhere
+for bounded $f_j$? This is the question of Furstenberg, Bergelson and Leibman~\cite{BL} for several functions.
+The proof of Theorem~\ref{thm:sep} stops where it passes from independent points to one point:
+it needs, near almost every $x$, a set of positive measure of points whose arrays are close to that of $x$, and
+for independent fair signs any two arrays are at distance $2^{1-1/r}$. Proposition~\ref{prop:bernoulli} handles
+that example only by reducing it to the base, where convergence is assumed.
+
+\item \emph{Parameters that mix.} Do the averages over rectangles converge almost everywhere for polynomial maps
+$\Z^k\to\Gamma$ in the sense of~\cite{L2}, for instance for $g^{n_1n_2}$? This is the fourth open problem
+of~\cite{PS2} beyond ordered products. The proof of Theorem~\ref{thm:rect} stops at its first line: it writes
+the average as a product of one-parameter averages, which is not possible when a parameter enters two factors or
+two parameters are multiplied.
+
+\item \emph{The word length.} How small can $m_0(A,c,d)$ be in~\cite[Theorem~4]{PS2}? This is the third open
+problem of~\cite{PS2}. The value in
+Proposition~\ref{prop:length} grows very fast in $c$ and $d$, through the inductive definition of $E_D$ and the
+$(1+d)^{c-1}$ entries of a record. The proof stops at two places: each differencing step of the inverse estimate
+multiplies the exponent by a factor of the order of the number of monomials, and the record keeps every tensor
+coefficient of the future blocks.
+
+\item \emph{The endpoint of the variation bound.} Is there a jump inequality in the sense of Jones, Seeger and
+Wright~\cite{JSW}, the endpoint form at $r=2$, for the averages of Theorem~\ref{thm:var}? The proof stops at two places: L\'epingle's inequality is used for $r>2$
+and fails at $r=2$, and the square functions are compared with the variation through $V^r\le2\ell^2$, which
+loses the endpoint.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs and there are no data. The source files and the compiled
+paper are at
+\url{https://github.com/yspennstate/uniform-lifting-independent-lengths-and-the-diagonal-problem}.\par}
+
+\section*{Acknowledgments}
+The authors thank the contributors to the Math Brain project for the software and the archive of earlier
+arguments. The research programme uses Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain
+Framework~\cite{BrainFramework} to record calculations, objections and revisions.
+
+\section*{Funding}
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also
+supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of
+Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and
+ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part
+by Google Cloud through its education credits program (credit 530550103). Joshua Paik received no funding for
+this work.
+
+\section*{Declaration of competing interest}
+Yitzchak Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus
+Capital. These entities are included in the funding declaration above. Joshua Paik declares no competing
+interests.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a research programme on the use of AI in mathematics directed by Y.~Shmalo. The authors
+chose the questions and directed the research. Results known before this work are the following, as cited. The
+question on pointwise convergence of polynomial averages of nilpotent actions is due to Furstenberg, Bergelson
+and Leibman~\cite{BL}. The theory of polynomial sequences in groups is due to Leibman~\cite{L1,L2}. Convergence
+for one function is due to Bourgain~\cite{B1} for the integers, to Ionescu, Magyar, Mirek and
+Szarek~\cite{IMMS} in step two, and to Paik and Shmalo~\cite{PS1,PS2} in class three and in every class; the
+finite residue space in~\cite{PS2} follows Tao~\cite{T}. The martingale inequality is due to
+L\'epingle~\cite{Le} and is used in the form of Zorin-Kranich~\cite{ZK}; the moment inequality is of the type of
+Rosenthal~\cite{R}; the transfer to actions goes back to Calder\'on~\cite{C}. The variation method follows
+Bourgain~\cite{B1}, Jones, Kaufman, Rosenblatt and Wierdl~\cite{JKRW}, Jones, Seeger and Wright~\cite{JSW}, and
+Mirek, Stein and Trojan~\cite{MST}. New are the uniform modulus of Theorem~\ref{thm:lift}, Theorems~\ref{thm:rect}
+and~\ref{thm:sep}, Propositions~\ref{prop:compact}, \ref{prop:length} and~\ref{prop:bernoulli}, and the variation
+bound of Theorem~\ref{thm:var}, with their proofs. The programme has used OpenAI Codex and Anthropic Claude for
+proof development, computation and critical reading. OpenAI Codex agents developed and checked the arguments and drafted the
+mathematical text, including the treatment of the diagonal for functions of independent coordinates. Claude
+(Anthropic, Fable) reviewed the proofs and rewrote the exposition. No proof assistant was used. The authors directed and authorized the release of this paper, stand
+behind every mathematical claim, citation and any remaining error, and assume full scholarly responsibility.
+
+\begin{thebibliography}{JKRW}
+\bibitem[BL]{BL} V.~Bergelson and A.~Leibman, \emph{A nilpotent Roth theorem}, Invent. Math. 147 (2002), 429--470.
+\url{https://doi.org/10.1007/s002220100179}
+\bibitem[B1]{B1} J.~Bourgain, \emph{Pointwise ergodic theorems for arithmetic sets}, Publ. Math. Inst. Hautes
+\'Etudes Sci. 69 (1989), 5--41. \url{https://doi.org/10.1007/BF02698838}
+\bibitem[B2]{B2} J.~Bourgain, \emph{Double recurrence and almost sure convergence}, J. Reine Angew. Math. 404
+(1990), 140--161. \url{https://doi.org/10.1515/crll.1990.404.140}
+\bibitem[C]{C} A.~P. Calder\'on, \emph{Ergodic theory and translation-invariant operators}, Proc. Nat. Acad. Sci.
+U.S.A. 59 (1968), 349--353. \url{https://doi.org/10.1073/pnas.59.2.349}
+\bibitem[IMMS]{IMMS} A.~D. Ionescu, \'A.~Magyar, M.~Mirek and T.~Z. Szarek, \emph{Polynomial averages and
+pointwise ergodic theorems on nilpotent groups}, Invent. Math. 231 (2023), 1023--1140. Preprint arXiv:2112.03322.
+\url{https://doi.org/10.1007/s00222-022-01159-0}
+\bibitem[JKRW]{JKRW} R.~L. Jones, R.~Kaufman, J.~M. Rosenblatt and M.~Wierdl, \emph{Oscillation in ergodic
+theory}, Ergodic Theory Dynam. Systems 18 (1998), 889--935. \url{https://doi.org/10.1017/S0143385798108349}
+\bibitem[JSW]{JSW} R.~L. Jones, A.~Seeger and J.~Wright, \emph{Strong variational and jump inequalities in
+harmonic analysis}, Trans. Amer. Math. Soc. 360 (2008), 6711--6742.
+\url{https://doi.org/10.1090/S0002-9947-08-04538-8}
+\bibitem[KMT]{KMT} B.~Krause, M.~Mirek and T.~Tao, \emph{Pointwise ergodic theorems for non-conventional bilinear
+polynomial averages}, Ann. of Math. (2) 195 (2022), 997--1109. \url{https://doi.org/10.4007/annals.2022.195.3.4}
+\bibitem[L1]{L1} A.~Leibman, \emph{Polynomial sequences in groups}, J. Algebra 201 (1998), 189--206.
+\url{https://doi.org/10.1006/jabr.1997.7269}
+\bibitem[L2]{L2} A.~Leibman, \emph{Polynomial mappings of groups}, Israel J. Math. 129 (2002), 29--60.
+\url{https://doi.org/10.1007/BF02773152}
+\bibitem[Le]{Le} D.~L\'epingle, \emph{La variation d'ordre $p$ des semi-martingales}, Z. Wahrscheinlichkeitstheorie
+und Verw. Gebiete 36 (1976), 295--316. \url{https://doi.org/10.1007/BF00532696}
+\bibitem[MST]{MST} M.~Mirek, E.~M. Stein and B.~Trojan, \emph{$\ell^p(\mathbb Z^d)$-estimates for discrete operators
+of Radon type: variational estimates}, Invent. Math. 209 (2017), 665--748.
+\url{https://doi.org/10.1007/s00222-017-0718-4}
+\bibitem[PS1]{PS1} J.~Paik and Y.~Shmalo, \emph{Pointwise ergodic averages for polynomial sequences in groups of
+class three}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25161385}
+\bibitem[PS2]{PS2} J.~Paik and Y.~Shmalo, \emph{Pointwise polynomial ergodic averages in nilpotent groups of
+arbitrary class}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25243773}
+\bibitem[R]{R} H.~P. Rosenthal, \emph{On the subspaces of $L^p$ $(p>2)$ spanned by sequences of independent random
+variables}, Israel J. Math. 8 (1970), 273--303. \url{https://doi.org/10.1007/BF02771562}
+\bibitem[T]{T} T.~Tao, \emph{The Ionescu--Wainger multiplier theorem and the adeles}, Mathematika 67 (2021),
+647--677. Preprint arXiv:2008.05066. \url{https://doi.org/10.1112/mtk.12094}
+\bibitem[W]{W} M.~Walsh, \emph{Norm convergence of nilpotent ergodic averages}, Ann. of Math. (2) 175 (2012),
+1667--1688. \url{https://doi.org/10.4007/annals.2012.175.3.15}
+\bibitem[ZK]{ZK} P.~Zorin-Kranich, \emph{Weighted L\'epingle inequality}, Bernoulli 26 (2020), 2311--2318.
+\url{https://doi.org/10.3150/20-BEJ1194}. Preprint arXiv:1908.05937.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.\newline
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
